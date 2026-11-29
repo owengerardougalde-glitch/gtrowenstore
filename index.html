@@ -3831,11 +3831,17 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
 <style id="bnr-css">
 #bnrBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99990;display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#f0b90b;color:#1a1400;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer}
 #bnrBar small{display:block;font-weight:600;opacity:.8}
+#bnrBar .bnr-r{display:flex;align-items:center;gap:10px;flex:none}
+#bnrBar .bnr-cx{appearance:none;border:1.5px solid rgba(26,20,0,.55);background:rgba(26,20,0,.1);color:#1a1400;border-radius:999px;padding:6px 11px;font:800 .78rem/1 inherit;font-family:inherit;cursor:pointer}
+#bnrBar .bnr-cx:active{transform:scale(.94)}
+#bnrMod .bnr-cancel{display:block;width:100%;margin:12px 0 0;padding:13px;border-radius:14px;border:1.5px solid rgba(255,90,100,.55);background:rgba(255,60,80,.1);color:#ff8d96;font:800 .95rem/1 inherit;font-family:inherit;cursor:pointer}
+#bnrMod .bnr-cancel:active{transform:scale(.97)}
+#bnrMod .bnr-cancel[disabled]{opacity:.55}
 #bnrMod{position:fixed;inset:0;z-index:99995;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.65)}
 #bnrMod .bnr-card{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#0f141c;border-radius:20px 20px 0 0;padding:16px 14px 22px}
 #bnrMod .bnr-x{display:block;margin:0 0 6px auto;background:rgba(255,255,255,.08);border:0;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
 </style>
-<div id="bnrBar"><div>⏳ Pago de Binance pendiente<small id="bnrBarS"></small></div><div>Ver ›</div></div>
+<div id="bnrBar"><div>⏳ Pago de Binance pendiente<small id="bnrBarS"></small></div><div class="bnr-r"><button type="button" class="bnr-cx" id="bnrCancelBar">Cancelar</button><span>Ver ›</span></div></div>
 <div id="bnrMod"><div class="bnr-card"><button class="bnr-x" id="bnrX">Cerrar</button>
  <div class="bnx">
   <div class="bnx-top"><span class="bnx-pill"><b id="bnrTimer">--:--</b></span></div>
@@ -3848,6 +3854,7 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
   <button type="button" class="bnx-open" id="bnrCopy" style="width:100%;border:0;font-size:1rem">Copiar monto</button>
   <div class="bnx-status" id="bnrSt">Esperando tu pago…</div>
   <p class="bnx-foot">Si ya pagaste, espera hasta 1 minuto. No pagues dos veces.</p>
+  <button type="button" class="bnr-cancel" id="bnrCancel">Cancelar pago</button>
  </div></div></div>
 <script>
 (function(){
@@ -3881,6 +3888,25 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
     $('bnrId').textContent=String(cur.payId||'—').replace(/\B(?=(\d{3})+$)/g,' ');
     $('bnrBar').style.display='flex';tick();clock=setInterval(tick,1000);poll=setInterval(check,8000);check();
   }
+  var canceling=false;
+  async function cancelPay(){
+    if(canceling||!cur)return;
+    if(!confirm('¿Cancelar este pago?\n\nSi ya enviaste el dinero por Binance, NO canceles: espera 1 minuto a que se confirme.'))return;
+    canceling=true;var b=$('bnrCancel');if(b){b.disabled=true;b.textContent='Cancelando…'}
+    try{
+      var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},6000);
+      var r=await fetch(W+'/b/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cur.id}),signal:ctl.signal});clearTimeout(tm);
+      var j=await r.json().catch(function(){return {}});
+      if(j.status==='done'){
+        alert('Tu pago ya fue recibido, así que no se puede cancelar. Estamos enviando tus diamantes.');
+        canceling=false;if(b){b.disabled=false;b.textContent='Cancelar pago'}return;
+      }
+    }catch(e){}
+    clear();hideAll();canceling=false;if(b){b.disabled=false;b.textContent='Cancelar pago'}
+    try{alert('Pago cancelado. Si cambias de idea, vuelve a armar tu carrito y paga de nuevo.')}catch(e){}
+  }
+  $('bnrCancel').addEventListener('click',cancelPay);
+  $('bnrCancelBar').addEventListener('click',function(e){e.stopPropagation();cancelPay()});
   $('bnrBar').addEventListener('click',function(){$('bnrMod').style.display='flex'});
   $('bnrX').addEventListener('click',function(){$('bnrMod').style.display='none'});
   $('bnrCopy').addEventListener('click',function(){try{navigator.clipboard.writeText(String(cur.amount));$('bnrCopy').textContent='¡Copiado!';setTimeout(function(){$('bnrCopy').textContent='Copiar monto'},1500)}catch(e){}});
