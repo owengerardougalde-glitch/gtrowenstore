@@ -4053,21 +4053,30 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
   function close(){if(!ov)return;ov.classList.remove('on');ov.setAttribute('aria-hidden','true');if(window.GTR_LOY_REFRESH)setTimeout(window.GTR_LOY_REFRESH,600)}
   function steps(list,state){ var h='';list.forEach(function(t,i){h+='<li class="'+(state[i]||'')+'">'+t+'</li>'});$('gxSt').innerHTML=h;$('gxSt').hidden=!list.length }
   /* --- Entrega de diamantes --- */
-  var pend={},names={},total=0;
+  var pend={},names={},total=0,who=null;
+  function whoInfo(ff){ ff=String(ff||'');var n='';
+    try{ if(typeof ffState!=='undefined'&&ffState.status==='ok'&&String(ffState.id)===ff) n=ffState.name||''; }catch(e){}
+    if(!n&&String(window.GTR_FF_ID||'')===ff) n=window.GTR_FF_NAME||'';
+    return {id:ff,name:n,user:window.GTR_USER||''} }
+  function whoHtml(){ if(!who||(!who.id&&!who.name&&!who.user))return '';var h='<div class="gx-who">';
+    if(who.name)h+='<div><span>Cuenta de Free Fire</span><b>'+esc(who.name)+'</b></div>';
+    if(who.id)h+='<div><span>ID de la cuenta</span><b>'+esc(who.id)+'</b></div>';
+    if(who.user)h+='<div><span>Usuario en GTR STORE</span><b>'+esc(who.user)+'</b></div>';
+    return h+'</div>' }
   function nameOf(code){ try{ for(var i=0;i<P.length;i++) if(P[i][8]===code) return P[i][9]||P[i][2]; }catch(e){} return code }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function order(list,ff){
-    open();pend={};total=list.length;
+    open();pend={};total=list.length;who=whoInfo(ff);
     var w=[];list.forEach(function(x){names[x.id]=nameOf(x.code);w.push(esc(names[x.id]));if(x.status!=='completed')pend[x.id]=1});
     $('gxT').textContent='¡Pago recibido!';
-    $('gxS').innerHTML=w.join('<br>')+'<br><small style="opacity:.7">ID '+esc(ff||'')+'</small>';$('gxB').hidden=true;$('gxOk').textContent='Listo';
+    $('gxS').innerHTML=w.join('<br>')+whoHtml();$('gxB').hidden=true;$('gxOk').textContent='Listo';
     steps(['Pago con saldo recibido','Enviando a tu cuenta','Entregado'],['done','act','']);
     if(!Object.keys(pend).length) setTimeout(allDone,900);
     else { $('gxOk').textContent='Cerrar (sigue en proceso)'; }
   }
   function dtotal(){ var t=0;for(var k in names){ var m=String(names[k]).match(/([\d][\d.,]*)\s*diamantes/i); if(m)t+=parseInt(m[1].replace(/[.,]/g,''),10)||0 } return t }
   function allDone(){ if(!ov)return; ov.classList.add('ok');$('gxT').textContent='¡Diamantes entregados!';
-    var T=dtotal(); if(T>0){ var gb=$('gxB');gb.hidden=false;gb.classList.add('gx-pulse');var t0=performance.now(),D=reduce?1:1500;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);gb.textContent='+'+Math.round(T*e).toLocaleString('en-US')+' 💎';if(p<1)requestAnimationFrame(f)})(t0) }$('gxS').innerHTML='Ya están en tu cuenta de Free Fire. ¡A jugar! 🔥';steps(['Pago con saldo recibido','Enviando a tu cuenta','Entregado'],['done','done','done']);$('gxOk').textContent='Listo';celebrate('gem') }
+    var T=dtotal(); if(T>0){ var gb=$('gxB');gb.hidden=false;gb.classList.add('gx-pulse');var t0=performance.now(),D=reduce?1:1500;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);gb.textContent='+'+Math.round(T*e).toLocaleString('en-US')+' 💎';if(p<1)requestAnimationFrame(f)})(t0) }$('gxS').innerHTML='Ya están en tu cuenta de Free Fire. ¡A jugar! 🔥'+whoHtml();steps(['Pago con saldo recibido','Enviando a tu cuenta','Entregado'],['done','done','done']);$('gxOk').textContent='Listo';celebrate('gem') }
   function delivered(id){ if(!ov||!ov.classList.contains('on'))return;delete pend[id]; if(!Object.keys(pend).length)allDone(); }
   function failed(id){ if(!ov||!ov.classList.contains('on'))return;delete pend[id];ov.classList.add('bad');$('gxT').textContent='No se pudo entregar';$('gxS').textContent='Tu saldo fue devuelto completo. Intenta de nuevo o escríbenos por WhatsApp.';steps(['Pago con saldo recibido','Enviando a tu cuenta','Saldo devuelto'],['done','act','done']);$('gxOk').textContent='Entendido' }
   /* --- Saldo acreditado --- */
@@ -4087,6 +4096,13 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
 })();
 </script>
 
+<style id="gx-who-css">
+.gx-who{margin:14px auto 2px;max-width:340px;padding:6px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.18);text-align:left}
+.gx-who div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:.86rem;line-height:1.25}
+.gx-who div+div{border-top:1px solid rgba(255,255,255,.1)}
+.gx-who span{opacity:.62;font-weight:600;flex:none}
+.gx-who b{color:#fff;font-weight:800;text-align:right;word-break:break-word;opacity:1}
+</style>
 <style id="gtrx21">
 /* ===== Navidad suave + animaciones pro ===== */
 :root{--lr:#ff3b4e;--lb:#3d9bff;--lg:#2fe07a;--ly:#ffd23f;--lo:#ff8a1f}
