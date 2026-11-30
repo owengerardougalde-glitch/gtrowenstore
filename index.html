@@ -494,6 +494,9 @@ body.gtr-tidio-open #tidio-chat{opacity:1!important;pointer-events:auto!importan
           <option value="NEQUI">🇨🇴 Nequi Colombia</option>
         </select>
       </div>
+      <div class="field" id="cpnBox" style="display:none"><label>🎟️ Código de descuento (Binance)</label>
+        <div class="cpn-row"><input id="cpnIn" placeholder="Ej: BINANCE2026" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="cpnBtn" class="btn btn-primary">Aplicar</button></div>
+        <div class="cpn-msg" id="cpnMsg"></div></div>
       <div class="paybox" id="payBox"></div>
       <div class="qr" id="qrBox" style="display:none">
   <div id="bnBox">
@@ -3443,6 +3446,42 @@ html body .walbar .wal-ac>*{flex:1 1 0!important}
     return (el && el.value || '').replace(/\D/g, '');
   }
 
+  /* --- Código de descuento (solo Binance). Se muestra solo si el Worker ya lo soporta. --- */
+  var cpnOk = false, cpnCode = '';
+  function cpnMsg(t, k) { var m = $('cpnMsg'); if (m) { m.textContent = t || ''; m.className = 'cpn-msg' + (k ? ' ' + k : ''); } }
+  function cpnVis() {
+    var b = $('cpnBox'); if (!b) return;
+    var on = cpnOk && $('pMethod') && $('pMethod').value === 'BINANCE';
+    b.style.display = on ? '' : 'none';
+  }
+  async function cpnApply(silent) {
+    var inp = $('cpnIn'), code = (inp && inp.value || '').trim();
+    cpnCode = '';
+    if (!code) { if (!silent) cpnMsg('Escribe tu código.', 'bad'); return; }
+    var codes = getCartCodes();
+    if (!codes.length) { cpnMsg('Agrega productos al carrito primero.', 'bad'); return; }
+    var btn = $('cpnBtn'); if (btn) { btn.disabled = true; }
+    cpnMsg('Revisando…');
+    try {
+      var r = await fetch(BN_WORKER + '/b/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, items: codes }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (j.ok) {
+        cpnCode = code;
+        cpnMsg(j.discount > 0 ? '✅ ' + (j.label || 'Código') + ' aplicado: ahorras $' + Number(j.discount).toFixed(2) + ' USD · total $' + Number(j.total).toFixed(2) + ' USD' : 'Código válido, pero este carrito no tiene descuento disponible.', j.discount > 0 ? 'ok' : '');
+      } else cpnMsg(j.message || 'Código no válido.', 'bad');
+    } catch (e) { cpnMsg('No pudimos revisar el código ahora. Intenta de nuevo.', 'bad'); }
+    if (btn) btn.disabled = false;
+  }
+  (function cpnInit() {
+    try {
+      fetch(BN_WORKER + '/b/coupon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"code":"","items":[]}' })
+        .then(function (r) { return r.json(); }).then(function (j) { if (j && j.cpn === 1) { cpnOk = true; cpnVis(); } }).catch(function () {});
+    } catch (e) {}
+    var b = $('cpnBtn'); if (b) b.addEventListener('click', function () { cpnApply(false); });
+    var i = $('cpnIn'); if (i) i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cpnApply(false); } });
+    setInterval(cpnVis, 900);
+  })();
+
   async function startBinancePay() {
     if (bnBusy) return;
     bnStop();
@@ -3487,7 +3526,8 @@ html body .walbar .wal-ac>*{flex:1 1 0!important}
           items: codes,
           ff_id: ff,
           target_payload: window.GTR_TARGET_PAYLOAD(P[cart[0]], $('pCustom').value.trim(), $('pServer').value.trim()),
-          name: nameEl ? nameEl.value : ''
+          name: nameEl ? nameEl.value : '',
+          coupon: cpnCode || ''
         })
       });
       var j = await r.json().catch(function () { return {}; });
@@ -3499,6 +3539,7 @@ html body .walbar .wal-ac>*{flex:1 1 0!important}
         return;
       }
 
+      if (j.coupon && j.discount > 0) cpnMsg('✅ ' + j.coupon + ': ahorraste $' + Number(j.discount).toFixed(2) + ' USD', 'ok');
       bnOrderId = j.id;
       bnAmount = String(j.amount || '');
       bnPayId = String(j.pay_id || '');
@@ -4096,6 +4137,13 @@ html body .hero-card.ffhero,html body section .hero-card.ffhero{background:trans
 })();
 </script>
 
+<style id="cpn-css">
+.cpn-row{display:flex;gap:8px;align-items:stretch}
+.cpn-row input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.cpn-row button{flex:none;padding:0 18px;font-weight:800}
+.cpn-msg{margin-top:8px;font-size:.84rem;line-height:1.35;color:var(--muted,#b9b4d6)}
+.cpn-msg.ok{color:#6ee7a8;font-weight:700}.cpn-msg.bad{color:#ff8d96}
+</style>
 <style id="gx-who-css">
 .gx-who{margin:14px auto 2px;max-width:340px;padding:6px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.18);text-align:left}
 .gx-who div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:.86rem;line-height:1.25}
