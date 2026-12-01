@@ -1,0 +1,17 @@
+/* Navidad: solo CSS estatico, sin animaciones ni blur (ligero para moviles) */
+html.bill.bill.bill.bill.bill.bill{--xr:#e8283c;--xg:#1f9d55;--xy:#ffcf4a;--paper:#0b0d14}
+html.bill.bill.bill.bill.bill.bill body{background:radial-gradient(80% 36% at 0% 0%,rgba(232,40,60,.30),transparent 62%),radial-gradient(80% 40% at 100% 55%,rgba(31,157,85,.24),transparent 62%),radial-gradient(70% 30% at 20% 100%,rgba(255,207,74,.12),transparent 62%),#0b0d14!important;background-attachment:scroll!important}
+/* guirnalda de luces fija arriba */
+html.bill.bill.bill.bill.bill.bill::before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:9999;pointer-events:none;background:radial-gradient(circle at 8px 3px,#ff3b4e 0 2.6px,transparent 3.4px) 0 0/64px 7px,radial-gradient(circle at 24px 3px,#ffd23f 0 2.6px,transparent 3.4px) 0 0/64px 7px,radial-gradient(circle at 40px 3px,#2fe07a 0 2.6px,transparent 3.4px) 0 0/64px 7px,radial-gradient(circle at 56px 3px,#4aa8ff 0 2.6px,transparent 3.4px) 0 0/64px 7px}
+/* bastón de caramelo bajo el header y los títulos */
+html.bill.bill.bill.bill.bill.bill body header{border-bottom:3px solid!important;border-image:repeating-linear-gradient(135deg,#e8283c 0 12px,#fff 12px 24px) 1!important}
+html.bill.bill.bill.bill.bill.bill body .section-title{padding-bottom:8px;background:repeating-linear-gradient(135deg,#e8283c 0 8px,#fff 8px 16px,#1f9d55 16px 24px,#fff 24px 32px) left bottom/100% 3px no-repeat}
+/* botones rojos navideños */
+html.bill.bill.bill.bill.bill.bill body .btn-primary,html.bill.bill.bill.bill.bill.bill body #grid .add,html.bill.bill.bill.bill.bill.bill body #grid button.add,html.bill.bill.bill.bill.bill.bill body .sm-go{background:linear-gradient(180deg,#ff5468,#c4162a)!important;color:#fff!important;box-shadow:0 4px 0 #7d0d1a!important;border:0!important;text-shadow:none!important}
+/* tarjetas: bordes rojo/verde alternados */
+html.bill.bill.bill.bill.bill.bill body #grid .card:nth-child(odd){border-color:rgba(232,40,60,.6)!important}
+html.bill.bill.bill.bill.bill.bill body #grid .card:nth-child(even){border-color:rgba(31,157,85,.6)!important}
+/* banner donde estaba el hero */
+.xm-banner{position:relative;margin:14px 0;padding:16px 18px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#9b1022,#c4162a 45%,#14703c);border:2px dashed rgba(255,255,255,.55);box-shadow:0 0 0 3px #c4162a,0 8px 0 rgba(0,0,0,.25)}
+.xm-banner b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:.2px}
+.xm-banner span{display:block;margin-top:4px;font-size:.88rem;opacity:.92}
