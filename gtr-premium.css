@@ -1,0 +1,51 @@
+/* Rojo y dorado premium: solo CSS plano, sin blur ni animaciones (ligero para moviles) */
+html#gtrp.bill.bill.bill.bill.bill.bill{--rd:#d4142b;--rd2:#8f0b1d;--gd:#f5c451;--gd2:#b8862b;--ink:#07060a;--pn:#0f0d12;--pn2:#15121a;--ln:rgba(245,196,81,.2)}
+html#gtrp.bill.bill.bill.bill.bill.bill body{background:radial-gradient(90% 30% at 50% -4%,rgba(212,20,43,.32),transparent 70%),#07060a!important;background-attachment:scroll!important;color:#f4efe6!important}
+html#gtrp.bill.bill.bill.bill.bill.bill::before{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .xm-banner{background:linear-gradient(90deg,#8f0b1d,#d4142b 50%,#8f0b1d)!important;border:1px solid var(--gd)!important;color:#fff!important;border-radius:10px!important;letter-spacing:.02em}
+html#gtrp.bill.bill.bill.bill.bill.bill body .xm-banner b{color:var(--gd)!important;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+html#gtrp.bill.bill.bill.bill.bill.bill body header{background:#0a0809!important;border:0!important;border-bottom:1px solid var(--ln)!important;box-shadow:0 1px 0 rgba(212,20,43,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .logo-t{color:#fff!important;letter-spacing:.06em}
+html#gtrp.bill.bill.bill.bill.bill.bill body .logo-t b{color:var(--gd)!important;-webkit-text-fill-color:var(--gd)!important;background:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .logo-s{color:var(--gd2)!important;letter-spacing:.28em}
+html#gtrp.bill.bill.bill.bill.bill.bill body .logo img{border:1px solid var(--gd)!important;border-radius:12px!important;box-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .cart-btn{background:#15121a!important;border:1px solid var(--gd)!important;color:var(--gd)!important;box-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .cart-btn .count{background:var(--rd)!important;color:#fff!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #gtrPlatBtn{background:transparent!important;border:1px solid var(--ln)!important;color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .section-title{background:none!important;border:0!important;padding:0 0 0 12px!important;border-left:4px solid var(--rd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .section-title h2{color:#fff!important;text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .section-title h2::after{content:"";display:block;width:44px;height:2px;margin-top:6px;background:linear-gradient(90deg,var(--gd),transparent)}
+html#gtrp.bill.bill.bill.bill.bill.bill body .hero-card.hero-card,html#gtrp.bill.bill.bill.bill.bill.bill body .card,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card,html#gtrp.bill.bill.bill.bill.bill.bill body .idbox,html#gtrp.bill.bill.bill.bill.bill.bill body .walbar,html#gtrp.bill.bill.bill.bill.bill.bill body .modal,html#gtrp.bill.bill.bill.bill.bill.bill body .drawer,html#gtrp.bill.bill.bill.bill.bill.bill body .sheet{background:linear-gradient(180deg,#15121a,#0d0b10)!important;border:1px solid var(--ln)!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(245,196,81,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:nth-child(n){border:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:hover{border-color:var(--gd)!important;box-shadow:0 10px 26px rgba(212,20,43,.35)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .hero-card.hero-card::before,html#gtrp.bill.bill.bill.bill.bill.bill body .hero-card::after{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .ffhero h1,html#gtrp.bill.bill.bill.bill.bill.bill body h1{color:#fff!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .ffhero h1 span,html#gtrp.bill.bill.bill.bill.bill.bill body h1 span{background:linear-gradient(90deg,#ffe08a,#f5c451 55%,#d49a2a)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .pill{background:rgba(212,20,43,.16)!important;border:1px solid rgba(212,20,43,.6)!important;color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body input,html#gtrp.bill.bill.bill.bill.bill.bill body select{background:#0a090c!important;border:1px solid rgba(245,196,81,.28)!important;color:#fff!important;border-radius:12px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body input:focus,html#gtrp.bill.bill.bill.bill.bill.bill body select:focus{border-color:var(--gd)!important;outline:0!important;box-shadow:0 0 0 3px rgba(245,196,81,.15)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .add,html#gtrp.bill.bill.bill.bill.bill.bill body .sm-go,html#gtrp.bill.bill.bill.bill.bill.bill body button.add{background:linear-gradient(180deg,#e51c34,#a80f23)!important;color:#fff!important;border:1px solid var(--gd)!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(212,20,43,.4)!important;text-shadow:none!important;font-weight:800!important;letter-spacing:.03em}
+html#gtrp.bill.bill.bill.bill.bill.bill body .idrow .btn-primary{background:linear-gradient(180deg,#ffd978,#d49a2a)!important;color:#1a1204!important;border-color:#ffe9a8!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .price,html#gtrp.bill.bill.bill.bill.bill.bill body .fx-amt b{color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .old{color:#8b8576!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .save{background:var(--rd)!important;color:#fff!important;border:1px solid var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .fx-brand{color:var(--gd)!important;letter-spacing:.12em}
+html#gtrp.bill.bill.bill.bill.bill.bill body .fx-kind{background:rgba(245,196,81,.12)!important;color:var(--gd)!important;border:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .chip{background:#13101a!important;border:1px solid var(--ln)!important;color:#e8dfcc!important;border-radius:999px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .chip.active{background:linear-gradient(180deg,#e51c34,#a80f23)!important;border-color:var(--gd)!important;color:#fff!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .topnav{background:#0a0809!important;border:1px solid var(--ln)!important;box-shadow:0 -2px 14px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .topnav button{color:#a89f8c!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .topnav button.on{color:var(--gd)!important;background:rgba(212,20,43,.22)!important;border:1px solid var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .topnav button i{color:inherit!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body a{color:var(--gd)}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body .xm-banner{display:flex!important;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:10px 14px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .xm-banner span{font-size:.8rem;opacity:.92}
+html#gtrp.bill.bill.bill.bill.bill.bill body .walbar button[data-au],html#gtrp.bill.bill.bill.bill.bill.bill body .walbar .wal-b{background:linear-gradient(180deg,#e51c34,#a80f23)!important;color:#fff!important;border:1px solid var(--gd)!important;box-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .walbar .wal-b.ghost{background:transparent!important;color:var(--gd)!important;border:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .wal-amt,html#gtrp.bill.bill.bill.bill.bill.bill body .wal-ic{color:var(--gd)!important;-webkit-text-fill-color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .wal-ic{background:rgba(212,20,43,.18)!important;border:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .fx-amt span{color:var(--gd2)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .idrow .btn-primary,html#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary{filter:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .idrow .btn-primary{box-shadow:0 3px 10px rgba(245,196,81,.25)!important;text-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary:not(.idrow *){}
