@@ -79,3 +79,18 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff button.add{grid-area
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt span{display:inline!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt{flex-direction:row!important;flex-wrap:nowrap!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .searchbar,html#gtrp.bill.bill.bill.bill.bill.bill body .search,html#gtrp.bill.bill.bill.bill.bill.bill body #q{border-color:rgba(245,196,81,.35)!important}
+
+/* Montos en fichas de 3 columnas (diamantes) + pasos numerados */
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:10px!important;flex-direction:initial!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card{grid-column:span 3}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff{grid-column:span 2;position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 4px!important;min-height:78px!important;text-align:center!important;background:#17141d!important;border-radius:14px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-art,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-top,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-sub,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-stk,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .old,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .save,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt span{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt{display:flex!important;justify-content:center;margin:0!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt b{font-size:1.2rem!important;color:#fff!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt b::before{content:"\1F48E";font-size:.95rem;margin-right:5px}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-buy{display:block!important;margin:0!important;padding:0!important;border:0!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .price{font-size:.8rem!important;color:var(--gd)!important;font-weight:700}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff button.add{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;padding:0!important;font-size:0!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:14px!important;justify-self:stretch}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff:active,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff:hover{border-color:var(--rd)!important;box-shadow:0 0 0 1px var(--rd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .section-title h2::before{content:"2";display:inline-block;background:var(--rd);color:#fff;border-radius:8px 8px 8px 2px;min-width:28px;height:28px;line-height:28px;text-align:center;margin-right:10px;font-size:.95rem;letter-spacing:0}
+html#gtrp.bill.bill.bill.bill.bill.bill body .idbox label::before{content:"1";display:inline-block;background:var(--rd);color:#fff;border-radius:7px 7px 7px 2px;min-width:22px;height:22px;line-height:22px;text-align:center;margin-right:8px;font-size:.8rem}
