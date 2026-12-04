@@ -49,3 +49,12 @@ html#gtrp.bill.bill.bill.bill.bill.bill body .fx-amt span{color:var(--gd2)!impor
 html#gtrp.bill.bill.bill.bill.bill.bill body .idrow .btn-primary,html#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary{filter:none!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .idrow .btn-primary{box-shadow:0 3px 10px rgba(245,196,81,.25)!important;text-shadow:none!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary:not(.idrow *){}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body #sendWa,html#gtrp.bill.bill.bill.bill.bill.bill body #goPay,html#gtrp.bill.bill.bill.bill.bill.bill body #payCryptomus,html#gtrp.bill.bill.bill.bill.bill.bill body #walGo,html#gtrp.bill.bill.bill.bill.bill.bill body .btn-full,html#gtrp.bill.bill.bill.bill.bill.bill body .btn.btn-primary{background:linear-gradient(180deg,#e51c34,#a80f23)!important;color:#fff!important;border:1px solid var(--gd)!important;box-shadow:0 4px 14px rgba(212,20,43,.4)!important;filter:none!important;text-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .pm.on,html#gtrp.bill.bill.bill.bill.bill.bill body .pm.active,html#gtrp.bill.bill.bill.bill.bill.bill body .paym.on,html#gtrp.bill.bill.bill.bill.bill.bill body [class*=pay].on{border-color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .paynote{background:rgba(245,196,81,.07)!important;border:1px solid var(--ln)!important;color:#e8dfcc!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body footer{background:#07060a!important;border-top:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body footer h4,html#gtrp.bill.bill.bill.bill.bill.bill body footer b{color:var(--gd)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .fx-art{border:1px solid rgba(245,196,81,.35)!important;border-radius:14px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .fx-stk{background:rgba(245,196,81,.06)!important;border:1px solid var(--ln)!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body ::selection{background:var(--rd);color:#fff}
