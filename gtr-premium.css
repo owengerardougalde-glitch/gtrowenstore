@@ -58,3 +58,24 @@ html#gtrp.bill.bill.bill.bill.bill.bill body footer h4,html#gtrp.bill.bill.bill.
 html#gtrp.bill.bill.bill.bill.bill.bill body .fx-art{border:1px solid rgba(245,196,81,.35)!important;border-radius:14px!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .fx-stk{background:rgba(245,196,81,.06)!important;border:1px solid var(--ln)!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body ::selection{background:var(--rd);color:#fff}
+
+/* Lista de paquetes en filas (estilo tienda de recargas) */
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid{display:flex!important;flex-direction:column!important;gap:10px!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff{display:grid!important;grid-template-columns:62px 1fr auto;grid-template-areas:"art amt buy" "art sub add";column-gap:12px;row-gap:2px;align-items:center;padding:10px 12px!important;text-align:left!important;min-height:0!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-top,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-stk{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-art{grid-area:art;width:62px!important;height:62px!important;margin:0!important;aspect-ratio:1!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-art img{width:100%!important;height:100%!important;object-fit:cover!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-qty{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt{grid-area:amt;display:flex;align-items:baseline;gap:6px;margin:0!important;text-align:left!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt b{font-size:1.35rem!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt span{font-size:.7rem!important;letter-spacing:.08em}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-sub{grid-area:sub;margin:0!important;font-size:.72rem!important;text-align:left!important;opacity:.75}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-buy{grid-area:buy;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0!important;border:0!important;padding:0!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-pr{text-align:right!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .price{font-size:1.15rem!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .save{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff button.add{grid-area:add;width:auto!important;min-width:96px;padding:7px 14px!important;font-size:.8rem!important;justify-self:end}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt span{display:inline!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-amt{flex-direction:row!important;flex-wrap:nowrap!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body .searchbar,html#gtrp.bill.bill.bill.bill.bill.bill body .search,html#gtrp.bill.bill.bill.bill.bill.bill body #q{border-color:rgba(245,196,81,.35)!important}
