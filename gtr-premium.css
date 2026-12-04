@@ -103,3 +103,6 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #catalogo .search i{position:static
 html#gtrp.bill.bill.bill.bill.bill.bill body #catalogo .search input{flex:1!important;min-width:0;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:.95rem}
 html#gtrp.bill.bill.bill.bill.bill.bill body #catalogo .search:focus-within{border-color:var(--gd)!important;box-shadow:0 0 0 3px rgba(245,196,81,.15)!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .ffhero h1 span,html#gtrp.bill.bill.bill.bill.bill.bill body h1 span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f5c451!important;-webkit-text-fill-color:#f5c451!important}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body .devbar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:10px 0 0;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:#0f0d12;color:#e8dfcc;font-weight:600;font-size:.88rem}
+html#gtrp.bill.bill.bill.bill.bill.bill body .devbar[hidden]{display:none!important}
