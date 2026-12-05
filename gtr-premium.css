@@ -62,7 +62,7 @@ html#gtrp.bill.bill.bill.bill.bill.bill body ::selection{background:var(--rd);co
 /* Lista de paquetes en filas (estilo tienda de recargas) */
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid{display:flex!important;flex-direction:column!important;gap:10px!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff{display:grid!important;grid-template-columns:62px 1fr auto;grid-template-areas:"art amt buy" "art sub add";column-gap:12px;row-gap:2px;align-items:center;padding:10px 12px!important;text-align:left!important;min-height:0!important}
-html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-top,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-stk{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-top
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-art{grid-area:art;width:62px!important;height:62px!important;margin:0!important;aspect-ratio:1!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-art img{width:100%!important;height:100%!important;object-fit:cover!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff .fx-qty{display:none!important}
@@ -133,7 +133,6 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .card-head{di
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .price-row{margin:0!important;padding:0!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) button.add{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;padding:0!important;font-size:0!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:14px!important}
 
-html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stock{display:none!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff.ff2{padding:12px 8px 12px 10px!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff.ff2 .fx-amt{flex-wrap:nowrap!important;white-space:nowrap}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff.ff2 .fx-amt b{font-size:.9rem!important}
@@ -142,3 +141,18 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff.ff2 .fx-amt span{fon
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2::before,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2::after{content:none}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.sel::after{content:"\2713"!important;display:block!important;z-index:3;opacity:1!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body .section-title::before,html#gtrp.bill.bill.bill.bill.bill.bill body .section-title::after{background:#26e070!important;border-color:#26e070!important}
+
+/* Stock real visible en las fichas */
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk{display:flex!important;align-items:center;gap:5px;margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important;font-size:.68rem!important;font-weight:700;color:#7fe6a3!important;line-height:1}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk i,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk i{width:6px;height:6px;border-radius:50%;background:#3dff7a;font-size:0!important;flex:none}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk i::before{content:none}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk.low,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk.low{color:#ffcf6b!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk.low i,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk.low i{background:#ffcf6b}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk.out,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk.out{color:#ff7a7a!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk.out i,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk.out i{background:#ff5a5a}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk b,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card:not(.ff2) .stk b{color:#fff}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-amt{order:1}html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-buy{order:2}html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .fx-stk{order:3}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .price{margin-top:6px!important}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.card .nostk.nostk{display:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card button.add{z-index:5!important;order:9!important}
