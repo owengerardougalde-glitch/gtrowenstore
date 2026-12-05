@@ -156,3 +156,16 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .price{margin-top:6
 
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.card .nostk.nostk{display:none!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card button.add{z-index:5!important;order:9!important}
+
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo{grid-column:1/-1;padding:14px 14px 12px;border:1px solid rgba(61,255,122,.35);border-radius:14px;background:#0d1410;color:#e7efe9;font-size:.85rem;line-height:1.4}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo .rbt{display:block;color:#3dff7a;font-size:1rem;margin-bottom:6px}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo ul{margin:0 0 0 18px;padding:0}html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo li{margin:4px 0}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo .rbtip{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,207,107,.08);border:1px solid rgba(255,207,107,.5)}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo .rbtip>b{color:#ffcf6b;display:block}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo .rbtip p{margin:4px 0 2px;font-weight:700;color:#fff}
+html#gtrp.bill.bill.bill.bill.bill.bill body .rbq{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid rgba(255,207,107,.5);border-radius:12px;background:rgba(255,207,107,.06)}
+html#gtrp.bill.bill.bill.bill.bill.bill body .rbq b{color:#fff;font-size:.95rem}
+html#gtrp.bill.bill.bill.bill.bill.bill body .rbq label{display:flex;align-items:center;gap:10px;font-weight:600;padding:10px 12px;border:1px solid rgba(61,255,122,.3);border-radius:10px;background:#0d1410}
+html#gtrp.bill.bill.bill.bill.bill.bill body .rbq input[type=radio]{width:18px!important;height:18px;margin:0;accent-color:#3dff7a;flex:none}
+html#gtrp.bill.bill.bill.bill.bill.bill body .rbq #rbNo{color:#ffb4b4;font-size:.8rem;line-height:1.35}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo+.card{}
