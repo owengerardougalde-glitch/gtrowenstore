@@ -169,3 +169,5 @@ html#gtrp.bill.bill.bill.bill.bill.bill body .rbq label{display:flex;align-items
 html#gtrp.bill.bill.bill.bill.bill.bill body .rbq input[type=radio]{width:18px!important;height:18px;margin:0;accent-color:#3dff7a;flex:none}
 html#gtrp.bill.bill.bill.bill.bill.bill body .rbq #rbNo{color:#ffb4b4;font-size:.8rem;line-height:1.35}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .rbinfo+.card{}
+/* Asegurar que todas las fichas se vean siempre (sin animacion de entrada ni carga diferida) */
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .grp{opacity:1!important;transform:none!important;animation:none!important;visibility:visible!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}
