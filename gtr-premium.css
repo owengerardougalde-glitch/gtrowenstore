@@ -232,3 +232,5 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.zc .zage.a{background:#
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.zc .zage.u{background:#3d9bff;color:#fff}
 /* ZC-END */
 html#gtrp.bill.bill.bill.bill.bill.bill body .logo img{mix-blend-mode:normal!important;object-fit:contain!important;background:transparent!important;filter:none!important;opacity:1!important;width:50px!important;height:50px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .add,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .fx-stk,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .stk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #ffHero{max-width:none!important;width:100%!important}
