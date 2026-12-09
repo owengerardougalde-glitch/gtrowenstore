@@ -240,3 +240,8 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .fx-pr{display:
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .fx-pr .old{display:block!important;order:-1;font-size:.72rem;color:#ff8a8a!important;text-decoration:line-through!important;opacity:1!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .save{display:inline-block!important;background:#e11d2e;color:#fff;font-size:.68rem;font-weight:900;padding:1px 7px;border-radius:999px;order:3}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .zman{white-space:nowrap;font-size:.62rem;padding:2px 7px}
+
+/* BG */
+html#gtrp.bill.bill.bill.bill.bill.bill{background:transparent!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body{background:transparent!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body::before{content:"";display:block!important;position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;background:linear-gradient(rgba(4,6,5,.5),rgba(4,6,5,.78)),url(/gtr-bg.jpg) center top/cover no-repeat,#050806;pointer-events:none}
