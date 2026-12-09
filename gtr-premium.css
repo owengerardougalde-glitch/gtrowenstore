@@ -235,3 +235,8 @@ html#gtrp.bill.bill.bill.bill.bill.bill body .logo img{mix-blend-mode:normal!imp
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .add,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .fx-stk,html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card .stk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #ffHero{max-width:none!important;width:100%!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .zman{order:1;display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:.68rem;font-weight:800;color:#2a1600;background:linear-gradient(180deg,#ffd96a,#e0a00f);padding:2px 8px;border-radius:999px;margin-top:3px}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .fx-buy{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .fx-pr{display:flex;flex-direction:column}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .fx-pr .old{display:block!important;order:-1;font-size:.72rem;color:#ff8a8a!important;text-decoration:line-through!important;opacity:1!important}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2.lim .save{display:inline-block!important;background:#e11d2e;color:#fff;font-size:.68rem;font-weight:900;padding:1px 7px;border-radius:999px;order:3}
+html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .zman{white-space:nowrap;font-size:.62rem;padding:2px 7px}
