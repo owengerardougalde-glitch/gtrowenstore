@@ -244,4 +244,4 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .zman{white-space:n
 /* BG */
 html#gtrp.bill.bill.bill.bill.bill.bill{background:transparent!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body{background:transparent!important}
-html#gtrp.bill.bill.bill.bill.bill.bill body::before{content:"";display:block!important;position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;background:linear-gradient(rgba(4,6,5,.5),rgba(4,6,5,.78)),url(/gtr-bg.jpg) center top/cover no-repeat,#050806;pointer-events:none}
+html#gtrp.bill.bill.bill.bill.bill.bill body::before{content:"";display:block!important;position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;background:linear-gradient(rgba(3,6,4,.15),rgba(3,6,4,.4)),url(/gtr-bg.jpg) center top/cover no-repeat,#050806;pointer-events:none}
