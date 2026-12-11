@@ -245,3 +245,11 @@ html#gtrp.bill.bill.bill.bill.bill.bill body #grid .card.ff2 .zman{white-space:n
 html#gtrp.bill.bill.bill.bill.bill.bill{background:transparent!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body{background:transparent!important}
 html#gtrp.bill.bill.bill.bill.bill.bill body::before{content:"";display:block!important;position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;background:linear-gradient(rgba(3,6,4,.15),rgba(3,6,4,.4)),url(/gtr-fondo-verde.jpg) center top/cover no-repeat,#050806;pointer-events:none}
+
+/* AVISO */
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px 14px 14px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,170,40,.16),rgba(255,120,30,.08));border:1px solid rgba(255,176,60,.55);color:#ffe9c4;position:relative}
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-ic{font-size:22px;line-height:1.1;flex:none}
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-tx{display:flex;flex-direction:column;gap:3px;min-width:0;padding-right:22px}
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-tx b{color:#ffc766;font-size:15px}
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-tx span{font-size:13px;line-height:1.4;color:#f7dfb6}
+html#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#ffd9a0;font-size:13px;cursor:pointer}
