@@ -122,16 +122,18 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #gtrPlatMenu .on,html#gtrp#gtr
 
 /* layout */
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap{display:flex!important;flex-direction:column!important;gap:14px!important;max-width:1080px!important;margin:0 auto!important;padding-top:14px!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.toolbar#catalogo{order:1!important;margin:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.toolbar#catalogo{order:3!important;margin:0!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#platRail{order:2!important;margin:0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>section.hero:not(.ffwrap){order:3!important;margin:0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#ffHero{order:4!important;margin:0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.section-title{order:5!important;margin:6px 0 0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#svcWrap{order:6!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#grid{order:7!important;margin:0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.after-cat{order:8!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>section.how{order:9!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.devbar{order:10!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>section.hero:not(.ffwrap){order:4!important;margin:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#gtrHero{order:1!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#gtrCta{order:10!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#ffHero{order:5!important;margin:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.section-title{order:6!important;margin:6px 0 0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#svcWrap{order:7!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>#grid{order:8!important;margin:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.after-cat{order:9!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>section.how{order:8!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body main.wrap>.devbar{order:11!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #platRail .pr-l{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px 8px!important;overflow:visible!important;padding:4px 2px 4px!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #platRail .pr-i{flex:none!important;width:auto!important;min-width:0!important;align-items:center!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #platRail .pr-i>*:first-child{width:100%!important;max-width:64px!important;height:auto!important;aspect-ratio:1/1!important;border-radius:18px!important;box-shadow:0 10px 22px -12px rgba(3,3,14,.7)!important}
@@ -166,3 +168,38 @@ html#gtrp#gtrp body #grid>article:hover{transform:translateY(-3px);border-color:
 html#gtrp#gtrp body #grid>article::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
 html#gtrp#gtrp body #grid>article:hover::before{opacity:1}
 html#gtrp#gtrp body .hero h1,html#gtrp#gtrp body .hero h2{background:linear-gradient(135deg,#fff 30%,#a78bfa 70%,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important}
+
+/* ===== maqueta Elite Digital Hub: hero, cta, footer ===== */
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .xm-banner{display:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h{text-align:center!important;padding:34px 8px 10px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gh-badge{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:6px 14px!important;border-radius:100px!important;background:rgba(139,92,246,.1)!important;border:1px solid rgba(139,92,246,.25)!important;font-size:13px!important;font-weight:500!important;color:#a78bfa!important;margin-bottom:20px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gh-badge i{width:6px!important;height:6px!important;border-radius:50%!important;background:#34d399!important;box-shadow:0 0 8px #34d399!important;animation:ghp 2s infinite!important}
+@keyframes ghp{50%{opacity:.5}}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h h1{font-size:clamp(32px,7vw,50px)!important;font-weight:800!important;letter-spacing:-1px!important;line-height:1.15!important;margin:0 0 14px!important;background:linear-gradient(180deg,#fff 30%,#a0a0b8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h h1 span{background:linear-gradient(135deg,#a78bfa,#22d3ee)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h p{font-size:16px!important;color:#9898a8!important;max-width:520px!important;margin:0 auto 26px!important;line-height:1.6!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gh-cta{display:flex!important;gap:12px!important;justify-content:center!important;flex-wrap:wrap!important;margin-bottom:28px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gb-p,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gb-g{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:13px 26px!important;border-radius:12px!important;font-weight:600!important;font-size:15px!important;text-decoration:none!important;transition:.2s!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gb-p{background:linear-gradient(135deg,#8b5cf6,#7c3aed)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 4px 20px rgba(139,92,246,.35)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gb-p:hover{transform:translateY(-1px)!important;box-shadow:0 6px 28px rgba(139,92,246,.45)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gb-g{border:1px solid rgba(255,255,255,.1)!important;color:#9898a8!important;-webkit-text-fill-color:#9898a8!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gh-trust{display:flex!important;gap:10px 26px!important;justify-content:center!important;flex-wrap:wrap!important;font-size:13px!important;color:#6b6b7b!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gh-trust span{-webkit-text-fill-color:#6b6b7b!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-cta{padding:44px 24px!important;border-radius:24px!important;background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(34,211,238,.08))!important;border:1px solid rgba(139,92,246,.25)!important;text-align:center!important;margin-top:10px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-cta h2{font-size:24px!important;font-weight:700!important;margin:0 0 8px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-cta p{color:#9898a8!important;-webkit-text-fill-color:#9898a8!important;margin:0 0 20px!important;font-size:15px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body footer.gtr-f{background:transparent!important;border-top:1px solid rgba(255,255,255,.06)!important;padding:40px 18px 90px!important;text-align:left!important;max-width:1080px!important;margin:30px auto 0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-grid{display:grid!important;grid-template-columns:2fr 1fr 1fr!important;gap:32px!important;margin-bottom:28px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-b strong{font-size:16px!important;font-weight:700!important;color:#fff!important;-webkit-text-fill-color:#fff!important;display:block}.gf-b strong span{color:#8b5cf6!important;-webkit-text-fill-color:#8b5cf6!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-b small{font-size:11px!important;letter-spacing:.5px!important;color:#6b6b7b!important;-webkit-text-fill-color:#6b6b7b!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-b p{color:#6b6b7b!important;-webkit-text-fill-color:#6b6b7b!important;font-size:14px!important;margin-top:10px!important;max-width:280px!important;line-height:1.6!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-c h4{font-size:13px!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.5px!important;color:#9898a8!important;-webkit-text-fill-color:#9898a8!important;margin:0 0 14px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-c a{display:block!important;font-size:14px!important;color:#6b6b7b!important;-webkit-text-fill-color:#6b6b7b!important;margin-bottom:10px!important;text-decoration:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-c a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gf-bt{display:flex!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important;padding-top:20px!important;border-top:1px solid rgba(255,255,255,.06)!important;font-size:13px!important;color:#6b6b7b!important;-webkit-text-fill-color:#6b6b7b!important}
+@media(max-width:600px){.gf-grid{grid-template-columns:1fr 1fr}.gf-b{grid-column:1/-1}}
+
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h h1,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h p,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-h h1 span{text-shadow:none!important;filter:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gx-foot{display:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body footer.gtr-f,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body footer.gtr-f *{text-align:left!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body footer.gtr-f .gf-bt{justify-content:space-between!important}
