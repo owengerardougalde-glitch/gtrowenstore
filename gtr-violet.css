@@ -156,3 +156,4 @@ html#gtrp#gtrp body #currList .cur-item.sel{box-shadow:0 0 0 2px #7c5cf6,0 6px 1
 #gtrGreet img{width:42px;height:28px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 #gtrGreet b{display:block;font-size:1rem;font-weight:900;-webkit-text-fill-color:#fff}
 #gtrGreet span{display:block;font-size:.8rem;opacity:.92;-webkit-text-fill-color:#fff}
+.rlk.rlx{margin-top:10px;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(135deg,#7c5cf6,#3b82f6)!important;box-shadow:0 6px 18px rgba(80,90,240,.4)!important;font-size:.92rem!important;padding:11px 20px!important}
