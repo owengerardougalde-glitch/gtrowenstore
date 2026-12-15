@@ -26,20 +26,21 @@
     var kind=a.querySelector('.fx-kind');
     return {name:name,sub:sub,price:txt(a.querySelector('.price')),old:txt(a.querySelector('.old')),save:txt(a.querySelector('.save')),
       img:img&&img.getAttribute('src'),svg:(!img&&a.querySelector('.zart'))?a.querySelector('.zart').innerHTML:'',
-      icon:(a.querySelector('.ico i')||{}).className||'',btn:btn,sold:!btn||btn.disabled||a.classList.contains('sold'),
+      icon:(a.querySelector('.ico i')||{}).className||'',btn:btn,sold:!btn||btn.disabled||a.classList.contains('sold')||/Agotado/i.test(txt(a.querySelector('.stock,.stk,.fx-stk'))),
       pick:a.classList.contains('ff2'),hot:a.classList.contains('hot'),kind:txt(kind),lim:/LIMITADO/i.test(txt(kind))&&!/ILIM/i.test(txt(kind)),
-      stk:txt(a.querySelector('.fx-stk'))||txt(a.querySelector('.stock'))}
+      stk:txt(a.querySelector('.fx-stk'))||txt(a.querySelector('.stock'))||txt(a.querySelector('.stk')),stc:(a.querySelector('.stock,.stk,.fx-stk')||{className:''}).className}
   }
+  function pill(d){var t=d.sold?'Agotado':(d.stk||'');if(!t)return'';var c=d.sold||/out/.test(d.stc)?'out':/low/.test(d.stc)?'low':'ok';return'<em class="nx-st '+c+'">'+t+'</em>'}
   function art(d){return d.img?'<img src="'+d.img+'" alt="" loading="lazy">':d.svg?'<span class="nx-svg">'+d.svg+'</span>':'<i class="'+(d.icon||'fa-solid fa-gem')+'"></i>'}
   function row(d,k){
     return '<button type="button" class="nx-row'+(d.sold?' sold':'')+(d.lim?' lim':'')+'" data-k="'+k+'"'+(d.sold?' disabled':'')+'>'
       +'<span class="nx-ico">'+art(d)+'</span>'
-      +'<span class="nx-t"><b>'+d.name+(d.hot&&!d.sold?' <em>🔥 Popular</em>':'')+(d.lim?' <em class="o">Limitado</em>':'')+'</b><small>'+(d.sold?'Agotado':d.sub||d.stk)+'</small></span>'
+      +'<span class="nx-t"><b>'+d.name+(d.hot&&!d.sold?' <em>🔥 Popular</em>':'')+(d.lim?' <em class="o">Limitado</em>':'')+'</b><small>'+(d.sub||'')+'</small>'+pill(d)+'</span>'
       +'<span class="nx-p">'+(d.old&&!d.sold?'<s>'+d.old+'</s>':'')+'<strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span>'
       +'<span class="nx-r"></span></button>'
   }
   function tile(d,k){
-    return '<button type="button" class="nx-tile'+(d.sold?' sold':'')+'" data-k="'+k+'"'+(d.sold?' disabled':'')+'><span class="nx-ico">'+art(d)+'</span><b>'+d.name+'</b><small>'+(d.sub||d.stk||'')+'</small><span class="nx-tp"><strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span><span class="nx-plus">+</span></button>'
+    return '<button type="button" class="nx-tile'+(d.sold?' sold':'')+'" data-k="'+k+'"'+(d.sold?' disabled':'')+'><span class="nx-ico">'+art(d)+'</span><b>'+d.name+'</b><small>'+(d.sub||'')+'</small>'+pill(d)+'<span class="nx-tp"><strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span><span class="nx-plus">+</span></button>'
   }
   function promo(){
     return '<div class="nx-promo"><img src="/angelicales.jpg" alt="" loading="lazy"><div><small>Free Fire · Evento activo</small><b>Pantalones Angelicales Azules</b><span>¡Ahora disponibles! Recarga y completa tu estilo.</span></div><a href="#ffHero" class="nx-pg">Recargar</a></div>'
