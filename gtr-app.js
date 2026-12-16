@@ -150,3 +150,25 @@ var DIAL={'1':['🇺🇸','Estados Unidos / Canadá'],'31':['🇳🇱','Países 
       if(j&&j.ok){$('rfMsg').textContent='';m.hidden=true;joined=true;load();if(window.toast)toast('🎁 ¡Inscrito al sorteo!')}else $('rfMsg').textContent=(j&&j.message)||'El servidor aún se está actualizando. Intenta de nuevo en 2 minutos.'}).catch(function(){b.disabled=false;$('rfMsg').textContent='Sin conexión. Intenta de nuevo.'})});
   tick();setInterval(tick,1000);load();setInterval(load,60000);
 })();
+
+/* ===== Evento: top recargador 16-25 dic ===== */
+window.GTR_EVENT_ON=true;
+(function(){
+  if(!window.GTR_EVENT_ON)return;
+  var HOSTS=['https://gtr-recargas-america.anonimoustugfa.workers.dev','https://gtr-worker.anonimoustugfa.workers.dev'],top=document.getElementById('nxTop');if(!top)return;
+  var END=Date.UTC(2026,11,26,6,0,0),START=Date.UTC(2026,11,16,6,0,0),off=0;
+  var c=document.createElement('div');c.id='nxEv';
+  c.innerHTML='<div class="rf-h"><span class="rf-gift">🏆</span><div><small>EVENTO · 16 al 25 de diciembre</small><b>El que más recargue gana 1,166 💎</b></div></div>'
+   +'<div class="rf-cd"><div><b id="evD">--</b><i>días</i></div><div><b id="evH">--</b><i>horas</i></div><div><b id="evM">--</b><i>min</i></div><div><b id="evS">--</b><i>seg</i></div></div>'
+   +'<p class="rf-n">Cuentan solo las recargas hechas desde el 16 de diciembre con tu usuario de la tienda. Entre más recargues, más arriba subes.</p><div class="ev-top" id="evTop"><div class="ev-e">Aún nadie ha recargado. ¡Sé el primero en el ranking!</div></div>';
+  var rf=document.getElementById('nxRf');top.insertBefore(c,rf||null);
+  var $=function(i){return document.getElementById(i)};
+  function tick(){var n=Date.now()+off;if(n>=END){c.querySelector('.rf-cd').innerHTML='<div class="rf-end">Evento terminado · ¡pronto anunciamos al ganador!</div>';return}
+    var t=Math.max(0,(n<START?START:END)-n),d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+    $('evD').textContent=d;$('evH').textContent=String(h).padStart(2,'0');$('evM').textContent=String(m).padStart(2,'0');$('evS').textContent=String(s).padStart(2,'0')}
+  function money(v){return '$'+(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'')}
+  function render(rows){var L=$('evTop');if(!rows.length)return;L.innerHTML='';var med=['🥇','🥈','🥉'];
+    rows.forEach(function(r,i){var d=document.createElement('div');d.className='ev-r'+(i===0?' first':'');var a=document.createElement('span');a.className='ev-p';a.textContent=med[i]||(i+1);var b=document.createElement('span');b.className='ev-n';b.textContent=r.name;var e=document.createElement('b');e.textContent=money(r.usd);d.appendChild(a);d.appendChild(b);d.appendChild(e);L.appendChild(d)})}
+  function load(i){i=i||0;fetch(HOSTS[i]+'/api/top-event?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(j.now)off=j.now-Date.now();render(j.rows||[])}else if(i<HOSTS.length-1)load(i+1)}).catch(function(){if(i<HOSTS.length-1)load(i+1)})}
+  tick();setInterval(tick,1000);load();setInterval(load,60000);
+})();
