@@ -105,7 +105,8 @@
 })();
 
 /* ===== Sorteo 16-20 dic ===== */
-(function(){
+window.GTR_RAFFLE_ON=false; /* cambiar a true cuando Owen avise */
+(function(){if(!window.GTR_RAFFLE_ON)return;
   var HOSTS=['https://gtr-recargas-america.anonimoustugfa.workers.dev','https://gtr-worker.anonimoustugfa.workers.dev'],top=document.getElementById('nxTop');if(!top)return;
   function api(path,opt){var i=0;function go(){return fetch(HOSTS[i]+path,opt).then(function(r){return r.json().catch(function(){return null})}).then(function(j){if(j&&(j.ok===true||j.ok===false)||i>=HOSTS.length-1)return j;i++;return go()},function(e){if(i>=HOSTS.length-1)throw e;i++;return go()})}return go()}
 var DIAL={'1':['🇺🇸','Estados Unidos / Canadá'],'31':['🇳🇱','Países Bajos'],'33':['🇫🇷','Francia'],'34':['🇪🇸','España'],'39':['🇮🇹','Italia'],'44':['🇬🇧','Reino Unido'],'49':['🇩🇪','Alemania'],'51':['🇵🇪','Perú'],'52':['🇲🇽','México'],'53':['🇨🇺','Cuba'],'54':['🇦🇷','Argentina'],'55':['🇧🇷','Brasil'],'56':['🇨🇱','Chile'],'57':['🇨🇴','Colombia'],'58':['🇻🇪','Venezuela'],'351':['🇵🇹','Portugal'],'501':['🇧🇿','Belice'],'502':['🇬🇹','Guatemala'],'503':['🇸🇻','El Salvador'],'504':['🇭🇳','Honduras'],'505':['🇳🇮','Nicaragua'],'506':['🇨🇷','Costa Rica'],'507':['🇵🇦','Panamá'],'591':['🇧🇴','Bolivia'],'593':['🇪🇨','Ecuador'],'595':['🇵🇾','Paraguay'],'598':['🇺🇾','Uruguay'],'809':['🇩🇴','República Dominicana'],'829':['🇩🇴','República Dominicana'],'849':['🇩🇴','República Dominicana'],'787':['🇵🇷','Puerto Rico'],'939':['🇵🇷','Puerto Rico']};
@@ -142,9 +143,9 @@ var DIAL={'1':['🇺🇸','Estados Unidos / Canadá'],'31':['🇳🇱','Países 
     hint('rfFfI','Verificando tu ID…','low');var my=++ffSeq;ffT=setTimeout(function(){
       var bases=[FFV,'https://gtr-recargas-america.anonimoustugfa.workers.dev','https://gtr-worker.anonimoustugfa.workers.dev'],i=0,last=null;
       function one(){if(i>=bases.length)return fin(last);fetch(bases[i]+'/api/ff/dom?id='+encodeURIComponent(id),{headers:{Accept:'application/json'}}).then(function(r){return r.json().catch(function(){return null})}).then(function(t){if(my!==ffSeq)return;var d=t&&t.result&&t.result.data,n=d&&d.username?String(d.username):'';if(t&&t.ok===true&&n){ffOk=true;ffName=n;hint('rfFfI','✓ '+n+(d.region?' · '+d.region:''),'ok');return}last=t;i++;one()}).catch(function(){i++;one()})}
-      function fin(t){if(my!==ffSeq)return;if(t&&(t.error==='NOT_FOUND'||t.error==='BAD_ID'))hint('rfFfI','No encontramos esa cuenta en el verificador. Si tu ID es correcto, escríbenos por WhatsApp para inscribirte.','bad');else hint('rfFfI','No se pudo verificar ahora ('+((t&&t.error)||'sin respuesta')+'). Espera unos segundos y vuelve a escribir el ID.','low')}
+      function fin(t){if(my!==ffSeq)return;if(t&&(t.error==='NOT_FOUND'||t.error==='BAD_ID'))hint('rfFfI','No pudimos mostrar el nombre de la cuenta, pero puedes inscribirte igual con tu ID.','low');else hint('rfFfI','No se pudo verificar el nombre ahora, pero puedes inscribirte igual.','low')}
       one()},600)});
-  $('rfGo').addEventListener('click',function(){if(!phCheck()){$('rfMsg').textContent='Escribe tu WhatsApp con código de país.';return}if(!ffOk){$('rfMsg').textContent='Escribe un ID de Free Fire válido y espera a ver el nombre de la cuenta.';return}var b=$('rfGo');b.disabled=true;$('rfMsg').textContent='Enviando…';
+  $('rfGo').addEventListener('click',function(){if(!phCheck()){$('rfMsg').textContent='Escribe tu WhatsApp con código de país.';return}if($('rfFf').value.replace(/\D/g,'').length<6){$('rfMsg').textContent='Escribe tu ID de Free Fire.';return}var b=$('rfGo');b.disabled=true;$('rfMsg').textContent='Enviando…';
     api('/api/raffle/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:user(),name:$('rfName').value,phone:$('rfPh').value,ff:$('rfFf').value,ffn:ffName})}).then(function(j){b.disabled=false;
       if(j&&j.ok){$('rfMsg').textContent='';m.hidden=true;joined=true;load();if(window.toast)toast('🎁 ¡Inscrito al sorteo!')}else $('rfMsg').textContent=(j&&j.message)||'El servidor aún se está actualizando. Intenta de nuevo en 2 minutos.'}).catch(function(){b.disabled=false;$('rfMsg').textContent='Sin conexión. Intenta de nuevo.'})});
   tick();setInterval(tick,1000);load();setInterval(load,60000);
