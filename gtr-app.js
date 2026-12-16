@@ -108,6 +108,8 @@
 (function(){
   var HOSTS=['https://gtr-recargas-america.anonimoustugfa.workers.dev','https://gtr-worker.anonimoustugfa.workers.dev'],top=document.getElementById('nxTop');if(!top)return;
   function api(path,opt){var i=0;function go(){return fetch(HOSTS[i]+path,opt).then(function(r){return r.json().catch(function(){return null})}).then(function(j){if(j&&(j.ok===true||j.ok===false)||i>=HOSTS.length-1)return j;i++;return go()},function(e){if(i>=HOSTS.length-1)throw e;i++;return go()})}return go()}
+var DIAL={'1':['🇺🇸','Estados Unidos / Canadá'],'31':['🇳🇱','Países Bajos'],'33':['🇫🇷','Francia'],'34':['🇪🇸','España'],'39':['🇮🇹','Italia'],'44':['🇬🇧','Reino Unido'],'49':['🇩🇪','Alemania'],'51':['🇵🇪','Perú'],'52':['🇲🇽','México'],'53':['🇨🇺','Cuba'],'54':['🇦🇷','Argentina'],'55':['🇧🇷','Brasil'],'56':['🇨🇱','Chile'],'57':['🇨🇴','Colombia'],'58':['🇻🇪','Venezuela'],'351':['🇵🇹','Portugal'],'501':['🇧🇿','Belice'],'502':['🇬🇹','Guatemala'],'503':['🇸🇻','El Salvador'],'504':['🇭🇳','Honduras'],'505':['🇳🇮','Nicaragua'],'506':['🇨🇷','Costa Rica'],'507':['🇵🇦','Panamá'],'591':['🇧🇴','Bolivia'],'593':['🇪🇨','Ecuador'],'595':['🇵🇾','Paraguay'],'598':['🇺🇾','Uruguay'],'809':['🇩🇴','República Dominicana'],'829':['🇩🇴','República Dominicana'],'849':['🇩🇴','República Dominicana'],'787':['🇵🇷','Puerto Rico'],'939':['🇵🇷','Puerto Rico']};
+  function dial(v){var d=String(v||'').replace(/\D/g,'');if(d.length<2)return null;if(d[0]==='1'&&d.length>=4&&DIAL[d.slice(1,4)])return {c:'1'+d.slice(1,4),n:DIAL[d.slice(1,4)]};for(var k=3;k>=1;k--){var p=d.slice(0,k);if(DIAL[p]&&!(p==='1'&&d.length>=4&&false))return {c:p,n:DIAL[p]}}return null}
   var card=document.createElement('div');card.id='nxRf';
   card.innerHTML='<div class="rf-h"><span class="rf-gift">🎁</span><div><small>SORTEO · 16 al 20 de diciembre</small><b>1,166 diamantes gratis</b></div></div>'
    +'<div class="rf-cd" id="rfCd"><div><b id="rfD">--</b><i>días</i></div><div><b id="rfH">--</b><i>horas</i></div><div><b id="rfM">--</b><i>min</i></div><div><b id="rfS">--</b><i>seg</i></div></div>'
@@ -115,7 +117,7 @@
   top.appendChild(card);
   var m=document.createElement('div');m.id='rfM2';m.hidden=true;
   m.innerHTML='<div class="rf-box"><button type="button" class="rf-x" id="rfX">×</button><h3>Inscribirme al sorteo</h3><p>Necesitas tu usuario de la tienda. Un solo registro por persona.</p>'
-   +'<input id="rfName" placeholder="Nombre" maxlength="30" autocomplete="name"><input id="rfPh" placeholder="Número de WhatsApp (con código de país)" inputmode="tel" maxlength="18"><input id="rfFf" placeholder="ID de Free Fire" inputmode="numeric" maxlength="15"><div id="rfMsg"></div><button type="button" id="rfGo">Inscribirme</button></div>';
+   +'<input id="rfName" placeholder="Nombre" maxlength="30" autocomplete="name"><input id="rfPh" placeholder="WhatsApp con código de país (ej. +506 7025 3356)" inputmode="tel" maxlength="20"><div class="rf-hint" id="rfPhI">Incluye el código de tu país, por ejemplo +506 (Costa Rica) o +57 (Colombia).</div><input id="rfFf" placeholder="ID de Free Fire" inputmode="numeric" maxlength="15"><div class="rf-hint" id="rfFfI"></div><div id="rfMsg"></div><button type="button" id="rfGo">Inscribirme</button></div>';
   document.body.appendChild(m);
   var $=function(i){return document.getElementById(i)},END=Date.UTC(2026,11,21,6,0,0),START=Date.UTC(2026,11,16,6,0,0),off=0,joined=false;
   function user(){try{return window.GTR_USER||''}catch(e){return''}}
@@ -128,8 +130,18 @@
     if(joined){$('rfBtn').textContent='✓ Ya estás inscrito';$('rfBtn').classList.add('done')}}).catch(function(){})}
   $('rfBtn').addEventListener('click',function(){if(joined)return;if(!user()){alert('Primero crea tu usuario en la tienda (arriba, en "Completa recargas…" / Crear usuario) y luego inscríbete.');var l=document.getElementById('loyBar');if(l){l.scrollIntoView({behavior:'smooth',block:'center'})}return}$('rfMsg').textContent='';m.hidden=false});
   $('rfX').addEventListener('click',function(){m.hidden=true});
-  $('rfGo').addEventListener('click',function(){var b=$('rfGo');b.disabled=true;$('rfMsg').textContent='Enviando…';
-    api('/api/raffle/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:user(),name:$('rfName').value,phone:$('rfPh').value,ff:$('rfFf').value})}).then(function(j){b.disabled=false;
+
+  var ffOk=false,ffName='',ffT=null,ffSeq=0,FFV='https://shrill-king-f8d3.anonimoustugfa.workers.dev';
+  function hint(id,t,c){var e=$(id);e.textContent=t;e.className='rf-hint '+(c||'')}
+  function phCheck(){var v=$('rfPh').value,d=v.replace(/\D/g,'');if(!d){hint('rfPhI','Incluye el código de tu país, por ejemplo +506 (Costa Rica) o +57 (Colombia).','');return false}
+    var pl=/^\s*(\+|00)/.test(v);var c=pl?dial(d.replace(/^00/,'')):null;if(!pl||!c){hint('rfPhI','⚠️ Empieza con + y el código de tu país (ej. +506, +57, +52).','bad');return false}
+    d=d.replace(/^00/,'');var rest=d.length-c.c.length;if(rest<7){hint('rfPhI',c.n[0]+' '+c.n[1]+' (+'+c.c+') · faltan dígitos','low');return false}
+    hint('rfPhI',c.n[0]+' '+c.n[1]+' (+'+c.c+')','ok');return true}
+  $('rfPh').addEventListener('input',phCheck);
+  $('rfFf').addEventListener('input',function(){var id=this.value.replace(/\D/g,'');ffOk=false;ffName='';clearTimeout(ffT);if(id.length<6){hint('rfFfI','','');return}
+    hint('rfFfI','Verificando tu ID…','low');var my=++ffSeq;ffT=setTimeout(function(){fetch(FFV+'/api/ff/dom?id='+encodeURIComponent(id),{headers:{Accept:'application/json'}}).then(function(r){return r.json().catch(function(){return{}})}).then(function(t){if(my!==ffSeq)return;var d=t&&t.result&&t.result.data,n=d&&d.username?String(d.username):'';if(t&&t.ok===true&&n&&(d.user_id==null||String(d.user_id)===id)){ffOk=true;ffName=n;hint('rfFfI','✓ '+n+(d.region?' · '+d.region:''),'ok')}else hint('rfFfI','No encontramos esa cuenta. Revisa tu ID.','bad')}).catch(function(){if(my===ffSeq)hint('rfFfI','No se pudo verificar ahora. Intenta de nuevo.','bad')})},600)});
+  $('rfGo').addEventListener('click',function(){if(!phCheck()){$('rfMsg').textContent='Escribe tu WhatsApp con código de país.';return}if(!ffOk){$('rfMsg').textContent='Escribe un ID de Free Fire válido y espera a ver el nombre de la cuenta.';return}var b=$('rfGo');b.disabled=true;$('rfMsg').textContent='Enviando…';
+    api('/api/raffle/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:user(),name:$('rfName').value,phone:$('rfPh').value,ff:$('rfFf').value,ffn:ffName})}).then(function(j){b.disabled=false;
       if(j&&j.ok){$('rfMsg').textContent='';m.hidden=true;joined=true;load();if(window.toast)toast('🎁 ¡Inscrito al sorteo!')}else $('rfMsg').textContent=(j&&j.message)||'El servidor aún se está actualizando. Intenta de nuevo en 2 minutos.'}).catch(function(){b.disabled=false;$('rfMsg').textContent='Sin conexión. Intenta de nuevo.'})});
   tick();setInterval(tick,1000);load();setInterval(load,60000);
 })();

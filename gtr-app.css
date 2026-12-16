@@ -88,3 +88,8 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 input:focus{border-co
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 #rfGo{background:#ff6a00!important;color:#111!important;border:0!important;border-radius:14px!important;padding:13px!important;font-weight:900!important;font-size:15px!important;cursor:pointer!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfMsg{color:#f87171!important;font-size:13px!important;min-height:16px!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 .rf-x{position:absolute!important;right:12px!important;top:8px!important;background:none!important;border:0!important;color:#9a9aa2!important;font-size:26px!important;cursor:pointer!important}
+
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 .rf-hint{font-size:12.5px!important;min-height:0;margin:-4px 2px 0!important;color:#8d8d95!important;-webkit-text-fill-color:#8d8d95!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 .rf-hint.ok{color:#4ade80!important;-webkit-text-fill-color:#4ade80!important;font-weight:700!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 .rf-hint.bad{color:#f87171!important;-webkit-text-fill-color:#f87171!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #rfM2 .rf-hint.low{color:#fbbf24!important;-webkit-text-fill-color:#fbbf24!important}
