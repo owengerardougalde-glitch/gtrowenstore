@@ -103,3 +103,32 @@
   /* barra de compra solo cuando hay lista visible y no hay modales abiertos */
   setInterval(function(){var o=document.querySelector('.drawer.open,.sheet-ov.open,.cp-modal.open,.wl.open,.au.open');bar.classList.toggle('away',!!o)},400);
 })();
+
+/* ===== Sorteo 16-20 dic ===== */
+(function(){
+  var API='https://gtr-recargas-america.anonimoustugfa.workers.dev',top=document.getElementById('nxTop');if(!top)return;
+  var card=document.createElement('div');card.id='nxRf';
+  card.innerHTML='<div class="rf-h"><span class="rf-gift">🎁</span><div><small>SORTEO · 16 al 20 de diciembre</small><b>1,166 diamantes gratis</b></div></div>'
+   +'<div class="rf-cd" id="rfCd"><div><b id="rfD">--</b><i>días</i></div><div><b id="rfH">--</b><i>horas</i></div><div><b id="rfM">--</b><i>min</i></div><div><b id="rfS">--</b><i>seg</i></div></div>'
+   +'<button type="button" id="rfBtn">Inscribirme al sorteo</button><p class="rf-n" id="rfN"></p><div class="rf-l" id="rfL"></div>';
+  top.appendChild(card);
+  var m=document.createElement('div');m.id='rfM2';m.hidden=true;
+  m.innerHTML='<div class="rf-box"><button type="button" class="rf-x" id="rfX">×</button><h3>Inscribirme al sorteo</h3><p>Necesitas tu usuario de la tienda. Un solo registro por persona.</p>'
+   +'<input id="rfName" placeholder="Nombre" maxlength="30" autocomplete="name"><input id="rfPh" placeholder="Número de WhatsApp (con código de país)" inputmode="tel" maxlength="18"><input id="rfFf" placeholder="ID de Free Fire" inputmode="numeric" maxlength="15"><div id="rfMsg"></div><button type="button" id="rfGo">Inscribirme</button></div>';
+  document.body.appendChild(m);
+  var $=function(i){return document.getElementById(i)},END=Date.UTC(2026,11,21,6,0,0),START=Date.UTC(2026,11,16,6,0,0),off=0,joined=false;
+  function user(){try{return window.GTR_USER||''}catch(e){return''}}
+  function tick(){var n=Date.now()+off,t=n<START?START-n:END-n,lbl=n<START?'Empieza en':'';if(n>END){$('rfCd').innerHTML='<div class="rf-end">Sorteo cerrado · ¡pronto anunciamos al ganador!</div>';$('rfBtn').style.display='none';return}
+    t=Math.max(0,t);var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),mi=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+    $('rfD').textContent=d;$('rfH').textContent=String(h).padStart(2,'0');$('rfM').textContent=String(mi).padStart(2,'0');$('rfS').textContent=String(s).padStart(2,'0')}
+  function load(){fetch(API+'/api/raffle?u='+encodeURIComponent(user())+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;if(j.now)off=j.now-Date.now();joined=!!j.joined;
+    $('rfN').textContent=j.count?(j.count+' inscrito'+(j.count==1?'':'s')+' hasta ahora'):'Sé el primero en inscribirte';
+    var L=$('rfL');L.innerHTML='';(j.names||[]).forEach(function(n){var s=document.createElement('span');s.textContent=n;L.appendChild(s)});
+    if(joined){$('rfBtn').textContent='✓ Ya estás inscrito';$('rfBtn').classList.add('done')}}).catch(function(){})}
+  $('rfBtn').addEventListener('click',function(){if(joined)return;if(!user()){alert('Primero crea tu usuario en la tienda (arriba, en "Completa recargas…" / Crear usuario) y luego inscríbete.');var l=document.getElementById('loyBar');if(l){l.scrollIntoView({behavior:'smooth',block:'center'})}return}$('rfMsg').textContent='';m.hidden=false});
+  $('rfX').addEventListener('click',function(){m.hidden=true});
+  $('rfGo').addEventListener('click',function(){var b=$('rfGo');b.disabled=true;$('rfMsg').textContent='Enviando…';
+    fetch(API+'/api/raffle/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:user(),name:$('rfName').value,phone:$('rfPh').value,ff:$('rfFf').value})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
+      if(j&&j.ok){$('rfMsg').textContent='';m.hidden=true;joined=true;load();if(window.toast)toast('🎁 ¡Inscrito al sorteo!')}else $('rfMsg').textContent=(j&&j.message)||'No se pudo inscribir.'}).catch(function(){b.disabled=false;$('rfMsg').textContent='Sin conexión. Intenta de nuevo.'})});
+  tick();setInterval(tick,1000);load();setInterval(load,60000);
+})();
