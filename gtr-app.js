@@ -43,7 +43,7 @@
     return '<button type="button" class="nx-tile'+(d.sold?' sold':'')+'" data-k="'+k+'"'+(d.sold?' disabled':'')+'><span class="nx-ico">'+art(d)+'</span><b>'+d.name+'</b><small>'+(d.sub||'')+'</small>'+pill(d)+'<span class="nx-tp"><strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span><span class="nx-plus">+</span></button>'
   }
   function promo(){
-    return '<div class="nx-promo"><img src="/angelicales.jpg" alt="" loading="lazy"><div><small>Free Fire · Evento activo</small><b>Pantalones Angelicales Azules</b><span>¡Ahora disponibles! Recarga y completa tu estilo.</span></div><a href="#ffHero" class="nx-pg">Recargar</a></div>'
+    return '<div class="nx-promo"><img src="/angelicales.webp" alt="" loading="lazy"><div><small>Free Fire · Evento activo</small><b>Pantalones Angelicales Azules</b><span>¡Ahora disponibles! Recarga y completa tu estilo.</span></div><a href="#ffHero" class="nx-pg">Recargar</a></div>'
   }
   var items=[];
   function build(){
