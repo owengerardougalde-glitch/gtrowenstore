@@ -8,7 +8,7 @@
 
   /* cabecera de bienvenida */
   var top=document.createElement('section');top.id='nxTop';
-  top.innerHTML='<div class="nx-hi"><small>Tu tienda de recargas</small><h1>GTR <span>STORE</span></h1></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
+  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><small>Tu tienda de recargas</small><h1>GTROWEN <span>STORE</span></h1><p>Recargas y productos digitales para tus juegos favoritos</p><i class="nx-sl">Juega más. Recarga fácil.</i></div><div class="nx-hart"></div></div><div class="nx-trust"><div><b>⚡</b><span>Entrega inmediata<small>¡Sin esperas!</small></span></div><div><b>🛡️</b><span>Compra segura<small>Datos protegidos</small></span></div><div><b>💎</b><span>Precios competitivos<small>CRC y USD</small></span></div><div><b>🎧</b><span>Soporte 24/7<small>Siempre contigo</small></span></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
   main.insertBefore(top,main.firstChild);
 
   var view=document.createElement('section');view.id='nxView';
@@ -39,6 +39,11 @@
       +'<span class="nx-p">'+(d.old&&!d.sold?'<s>'+d.old+'</s>':'')+'<strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span>'
       +'<span class="nx-r"></span></button>'
   }
+  function dcard(d,k){
+    return '<div class="nx-dc'+(d.sold?' sold':'')+'" data-k="'+k+'"><div class="nx-da">'+(d.img?'<img src="'+d.img+'" alt="" loading="lazy">':'<i class="fa-solid fa-gem"></i>')+(d.hot&&!d.sold?'<em>🔥 Popular</em>':'')+'</div><b>'+d.name+'</b>'
+      +'<div class="nx-dp">'+(d.old&&!d.sold?'<s>'+d.old+'</s>':'')+'<strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</div>'+pill(d)
+      +'<button type="button" class="nx-buy" data-k="'+k+'"'+(d.sold?' disabled':'')+'>'+(d.sold?'Agotado':'🛒 Comprar')+'</button></div>'
+  }
   function tile(d,k){
     return '<button type="button" class="nx-tile'+(d.sold?' sold':'')+'" data-k="'+k+'"'+(d.sold?' disabled':'')+'><span class="nx-ico">'+art(d)+'</span><b>'+d.name+'</b><small>'+(d.sub||'')+'</small>'+pill(d)+'<span class="nx-tp"><strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span><span class="nx-plus">+</span></button>'
   }
@@ -58,8 +63,8 @@
     groups.forEach(function(g,gi){
       var ds=g.cards.map(parse),allPick=ds.length&&ds.every(function(d){return d.pick});
       if(allPick){
-        out+='<div class="nx-sec"><h3>'+(g.t||'Paquetes')+'</h3><div class="nx-list">';
-        ds.forEach(function(d,j){items.push(d);out+=row(d,items.length-1)});
+        out+='<div class="nx-sec"><h3>'+(g.t||'Paquetes')+'</h3><div class="nx-dg">';
+        ds.forEach(function(d,j){items.push(d);out+=dcard(d,items.length-1)});
         out+='</div></div>';
         if(first&&isFF){out+=promo()}first=false;
       }else if(g.t){
@@ -75,7 +80,7 @@
     if(!groups.length&&kids.length)out='<div class="nx-empty">'+txt(grid)+'</div>';
     view.innerHTML=out;
     /* preseleccion: segundo paquete (el mas vendido) del primer picker */
-    var rows=view.querySelectorAll('.nx-list .nx-row:not(.sold)'),want=null;
+    var rows=view.querySelectorAll('.nx-list .nx-row:not(.sold)'),want=null;if(!rows.length){setSel(null);busy=false;return}
     if(sel!==null&&view.querySelector('[data-k="'+sel+'"]'))want=sel;
     if(want===null&&rows.length&&view.querySelector('.nx-list .nx-row')){want=rows[Math.min(1,rows.length-1)].getAttribute('data-k')}
     setSel(want);
@@ -90,7 +95,7 @@
     $('nxBn').textContent=items[k].name;$('nxBp').textContent=items[k].price;bar.hidden=false
   }
   view.addEventListener('click',function(e){
-    var r=e.target.closest('.nx-row,.nx-tile');if(!r||r.disabled)return;
+    var bb=e.target.closest('.nx-buy');if(bb){var dd=items[+bb.getAttribute('data-k')];if(dd&&dd.btn&&!bb.disabled){dd.btn.click();bb.classList.add('pop');setTimeout(function(){bb.classList.remove('pop')},350)}return}var r=e.target.closest('.nx-row,.nx-tile');if(!r||r.disabled)return;
     var k=+r.getAttribute('data-k'),d=items[k];if(!d||!d.btn)return;
     if(r.classList.contains('nx-tile')){d.btn.click();r.classList.add('pop');setTimeout(function(){r.classList.remove('pop')},350);return}
     setSel(String(k))
