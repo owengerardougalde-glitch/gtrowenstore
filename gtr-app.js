@@ -8,7 +8,7 @@
 
   /* cabecera de bienvenida */
   var top=document.createElement('section');top.id='nxTop';
-  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><svg class="nx-ffl" viewBox="0 0 10 1" aria-hidden="true"></svg><small>FREE FIRE</small><h2>RECARGA TUS <span>DIAMANTES</span></h2><i class="nx-sl">Rápido · Seguro · Sin esperas</i><a href="#catalogo" class="nx-cta">💎 Recargar ahora ›</a></div><div class="nx-hart"></div><div class="nx-hside"><img src="/gtr-logo-store.webp?v=2" alt="GTROWEN STORE" loading="lazy"><img src="/gtr-logo-goat.webp?v=2" alt="GOAT" loading="lazy"></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
+  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><svg class="nx-ffl" viewBox="0 0 10 1" aria-hidden="true"></svg><small>FREE FIRE</small><h2>RECARGA TUS <span>DIAMANTES</span></h2><i class="nx-sl">Rápido · Seguro · Sin esperas</i><a href="#catalogo" class="nx-cta">💎 Recargar ahora ›</a></div><div class="nx-hart"></div><div class="nx-hside"><img src="/gtr-logo-store.webp?v=2" alt="GTROWEN STORE" loading="lazy"><img src="/gtr-slogan.webp" alt="Somos más que UDC, somos LATAM" loading="lazy" class="nx-slg"></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
   main.insertBefore(top,main.firstChild);
 
   var view=document.createElement('section');view.id='nxView';
