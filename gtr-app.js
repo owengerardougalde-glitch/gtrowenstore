@@ -8,7 +8,7 @@
 
   /* cabecera de bienvenida */
   var top=document.createElement('section');top.id='nxTop';
-  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><small>Tu tienda de recargas</small><h1>GTROWEN <span>STORE</span></h1><p>Recargas y productos digitales para tus juegos favoritos</p><i class="nx-sl">Juega más. Recarga fácil.</i><a href="#catalogo" class="nx-cta">🛒 Comprar ahora ›</a></div><div class="nx-hart"></div></div><div class="nx-trust"><div><b>⚡</b><span>Entrega inmediata<small>¡Sin esperas!</small></span></div><div><b>🛡️</b><span>Compra segura<small>Datos protegidos</small></span></div><div><b>💎</b><span>Precios competitivos<small>CRC y USD</small></span></div><div><b>🎧</b><span>Soporte 24/7<small>Siempre contigo</small></span></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
+  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><svg class="nx-ffl" viewBox="0 0 10 1" aria-hidden="true"></svg><small>FREE FIRE</small><h2>RECARGA TUS <span>DIAMANTES</span></h2><i class="nx-sl">Rápido · Seguro · Sin esperas</i><a href="#catalogo" class="nx-cta">💎 Recargar ahora ›</a></div><div class="nx-hart"></div><div class="nx-hside"><div><b>⚡</b>Entrega<br>inmediata</div><div><b>🛡️</b>Compra<br>segura</div><div><b>🎧</b>Soporte<br>premium</div></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
   main.insertBefore(top,main.firstChild);
 
   var view=document.createElement('section');view.id='nxView';
@@ -39,7 +39,8 @@
       +'<span class="nx-p">'+(d.old&&!d.sold?'<s>'+d.old+'</s>':'')+'<strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</span>'
       +'<span class="nx-r"></span></button>'
   }
-  function dcard(d,k){
+  var DMI=['/gtr-dm-1.webp?v=2','/gtr-dm-2.webp?v=2','/gtr-dm-3.webp?v=2','/gtr-dm-4.webp?v=2','/gtr-dm-5.webp?v=2'];
+  function dcard(d,k){var di=d.dmi!=null?d.dmi:-1;if(di>=0)d.img=DMI[Math.min(di,4)];
     return '<div class="nx-dc'+(d.sold?' sold':'')+'" data-k="'+k+'"><div class="nx-da">'+(d.img?'<img src="'+d.img+'" alt="" loading="lazy">':'<i class="fa-solid fa-gem"></i>')+(d.hot&&!d.sold?'<em>🔥 Popular</em>':'')+'</div><b>'+d.name+'</b>'
       +'<div class="nx-dp"><strong>'+d.price+'</strong>'+(d.usd?'<span class="nx-us">'+d.usd+'</span>':'')+'</div>'+((d.old||d.save)&&!d.sold?'<div class="nx-do">'+(d.old?'<s>'+d.old+'</s>':'')+(d.save?'<u>'+d.save+'</u>':'')+'</div>':'')+pill(d)
       +'<button type="button" class="nx-buy" data-k="'+k+'"'+(d.sold?' disabled':'')+'>'+(d.sold?'Agotado':'🛒 Comprar')+'</button></div>'
@@ -64,7 +65,7 @@
       var ds=g.cards.map(parse),allPick=ds.length&&ds.every(function(d){return d.pick});
       if(allPick){
         out+='<div class="nx-sec"><h3 class="nx-h3"><span>💎 '+(isFF&&/diamante/i.test(g.t)?'Diamantes de Free Fire':(g.t||'Paquetes'))+'</span></h3><div class="nx-dg">';
-        ds.forEach(function(d,j){items.push(d);out+=dcard(d,items.length-1)});
+        ds.forEach(function(d,j){if(/diamantes/i.test(d.name)&&!d.lim&&isFF)d.dmi=j;items.push(d);out+=dcard(d,items.length-1)});
         out+='</div></div>';
         if(first&&isFF){out+=promo()}first=false;
       }else if(g.t){
@@ -176,4 +177,15 @@ window.GTR_EVENT_ON=true;
     rows.forEach(function(r,i){var d=document.createElement('div');d.className='ev-r'+(i===0?' first':'');var a=document.createElement('span');a.className='ev-p';a.textContent=med[i]||(i+1);var b=document.createElement('span');b.className='ev-n';b.textContent=r.name;var e=document.createElement('b');e.textContent=money(r.usd);d.appendChild(a);d.appendChild(b);d.appendChild(e);L.appendChild(d)})}
   function load(i){i=i||0;fetch(HOSTS[i]+'/api/top-event?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(j.now)off=j.now-Date.now();render(j.rows||[])}else if(i<HOSTS.length-1)load(i+1)}).catch(function(){if(i<HOSTS.length-1)load(i+1)})}
   tick();setInterval(tick,1000);load();setInterval(load,60000);
+})();
+
+/* ===== Franja final: eventos / binance / ayuda ===== */
+(function(){
+  var after=document.querySelector('main.wrap>.after-cat'),main=document.querySelector('main.wrap');if(!main)return;
+  var s=document.createElement('section');s.id='nxBan';
+  s.innerHTML='<a href="#nxEv" class="nb-a"><span>👑</span><div><b>EVENTOS ESPECIALES</b><small>¡No te los pierdas!</small></div><em>Ver eventos ›</em></a>'
+   +'<div class="nb-b"><span>🟡</span><div><small>RECARGA CON</small><b>BINANCE PAY</b></div></div>'
+   +'<a href="https://wa.me/50670253356" target="_blank" rel="noopener" class="nb-c"><span>🎧</span><div><b>¿Necesitas ayuda?</b><small>Contáctanos ›</small></div></a>';
+  main.appendChild(s);
+  s.querySelector('.nb-a').addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('nxEv');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
