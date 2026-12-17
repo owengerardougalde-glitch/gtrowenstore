@@ -145,3 +145,25 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-buy.pop{transform:scale
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body main.wrap>section.how{order:92!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body main.wrap>.after-cat{order:91!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body main.wrap>#gtrCta{order:93!important}
+
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dg{grid-template-columns:1fr!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc{padding:0!important;overflow:hidden!important;gap:0!important;border-radius:18px!important;background:#101012!important;align-items:stretch!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-da{height:132px!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 85%,#c2410c55,#14110f 55%,#0a0a0b)!important;font-size:44px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-da img{height:128px!important;width:auto!important;max-width:100%!important;margin:0 auto!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc>b{margin:14px 0 2px!important;font-size:18px!important;text-align:center!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dp{justify-content:center!important;align-items:baseline!important;gap:10px!important;padding:0 14px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dp strong{font-size:26px!important;font-weight:900!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-us{color:#b8b8c0!important;-webkit-text-fill-color:#b8b8c0!important;font-size:17px!important;font-weight:700!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-do{display:flex!important;gap:8px!important;justify-content:center!important;align-items:center!important;margin-top:3px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-do s{color:#6f6f77!important;-webkit-text-fill-color:#6f6f77!important;font-size:12px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-do u{text-decoration:none!important;color:#111!important;-webkit-text-fill-color:#111!important;background:#ff8a2a!important;border-radius:6px!important;font-size:10px!important;font-weight:800!important;padding:1px 6px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-st{align-self:center!important;margin-top:6px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-buy{margin:12px 14px 14px!important;padding:13px!important;font-size:15px!important;border-radius:12px!important;background:linear-gradient(90deg,#ff6a00,#ff8a2a)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-sec h3.nx-h3{display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:18px!important;text-transform:none!important;letter-spacing:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;margin:0 0 12px 2px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-cta{display:inline-block!important;margin-top:12px!important;background:linear-gradient(90deg,#ff6a00,#ff8a2a)!important;color:#111!important;-webkit-text-fill-color:#111!important;font-weight:900!important;padding:12px 20px!important;border-radius:14px!important;text-decoration:none!important;font-size:15px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust>div{flex-direction:column!important;text-align:center!important;gap:4px!important;padding:10px 4px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust span{font-size:11px!important;text-align:center!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust small{display:none!important}
+@media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dg{grid-template-columns:repeat(3,1fr)!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-da{height:150px!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust>div{flex-direction:row!important;text-align:left!important;padding:10px 14px!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-trust small{display:block!important}}
+@media(min-width:1100px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dg{grid-template-columns:repeat(4,1fr)!important}}

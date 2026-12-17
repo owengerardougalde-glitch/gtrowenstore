@@ -8,7 +8,7 @@
 
   /* cabecera de bienvenida */
   var top=document.createElement('section');top.id='nxTop';
-  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><small>Tu tienda de recargas</small><h1>GTROWEN <span>STORE</span></h1><p>Recargas y productos digitales para tus juegos favoritos</p><i class="nx-sl">Juega más. Recarga fácil.</i></div><div class="nx-hart"></div></div><div class="nx-trust"><div><b>⚡</b><span>Entrega inmediata<small>¡Sin esperas!</small></span></div><div><b>🛡️</b><span>Compra segura<small>Datos protegidos</small></span></div><div><b>💎</b><span>Precios competitivos<small>CRC y USD</small></span></div><div><b>🎧</b><span>Soporte 24/7<small>Siempre contigo</small></span></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
+  top.innerHTML='<div class="nx-hero"><div class="nx-ht"><small>Tu tienda de recargas</small><h1>GTROWEN <span>STORE</span></h1><p>Recargas y productos digitales para tus juegos favoritos</p><i class="nx-sl">Juega más. Recarga fácil.</i><a href="#catalogo" class="nx-cta">🛒 Comprar ahora ›</a></div><div class="nx-hart"></div></div><div class="nx-trust"><div><b>⚡</b><span>Entrega inmediata<small>¡Sin esperas!</small></span></div><div><b>🛡️</b><span>Compra segura<small>Datos protegidos</small></span></div><div><b>💎</b><span>Precios competitivos<small>CRC y USD</small></span></div><div><b>🎧</b><span>Soporte 24/7<small>Siempre contigo</small></span></div></div><div class="nx-chips"><span>🔥 +1,500 ventas este mes</span><span>⚡ Entrega 24/7</span><span>🔒 Pago seguro</span></div>';
   main.insertBefore(top,main.firstChild);
 
   var view=document.createElement('section');view.id='nxView';
@@ -23,8 +23,8 @@
     var name=amt?txt(amt.querySelector('b'))+' '+txt(amt.querySelector('span')):h3?txt(h3):svg?svg.getAttribute('aria-label'):(img&&img.alt)||'Producto';
     var sub=txt(a.querySelector('.fx-sub'))||txt(a.querySelector('.sub'))||'';
     var btn=a.querySelector('button.add');
-    var kind=a.querySelector('.fx-kind');
-    return {name:name,sub:sub,price:txt(a.querySelector('.price')),old:txt(a.querySelector('.old')),save:txt(a.querySelector('.save')),
+    var kind=a.querySelector('.fx-kind'),usd='';try{var pi=btn&&btn.getAttribute('data-i'),cd=pi!=null&&P[+pi]&&P[+pi][8],pu=cd&&PRECIOS_USD[cd];if(pu&&pu[0])usd='$'+(+pu[0]).toFixed(2).replace(/\.00$/,'')}catch(e){}
+    return {usd:usd,name:name,sub:sub,price:txt(a.querySelector('.price')),old:txt(a.querySelector('.old')),save:txt(a.querySelector('.save')),
       img:img&&img.getAttribute('src'),svg:(!img&&a.querySelector('.zart'))?a.querySelector('.zart').innerHTML:'',
       icon:(a.querySelector('.ico i')||{}).className||'',btn:btn,sold:!btn||btn.disabled||a.classList.contains('sold')||/Agotado/i.test(txt(a.querySelector('.stock,.stk,.fx-stk'))),
       pick:a.classList.contains('ff2'),hot:a.classList.contains('hot'),kind:txt(kind),lim:/LIMITADO/i.test(txt(kind))&&!/ILIM/i.test(txt(kind)),
@@ -41,7 +41,7 @@
   }
   function dcard(d,k){
     return '<div class="nx-dc'+(d.sold?' sold':'')+'" data-k="'+k+'"><div class="nx-da">'+(d.img?'<img src="'+d.img+'" alt="" loading="lazy">':'<i class="fa-solid fa-gem"></i>')+(d.hot&&!d.sold?'<em>🔥 Popular</em>':'')+'</div><b>'+d.name+'</b>'
-      +'<div class="nx-dp">'+(d.old&&!d.sold?'<s>'+d.old+'</s>':'')+'<strong>'+d.price+'</strong>'+(d.save&&!d.sold?'<u>'+d.save+'</u>':'')+'</div>'+pill(d)
+      +'<div class="nx-dp"><strong>'+d.price+'</strong>'+(d.usd?'<span class="nx-us">'+d.usd+'</span>':'')+'</div>'+((d.old||d.save)&&!d.sold?'<div class="nx-do">'+(d.old?'<s>'+d.old+'</s>':'')+(d.save?'<u>'+d.save+'</u>':'')+'</div>':'')+pill(d)
       +'<button type="button" class="nx-buy" data-k="'+k+'"'+(d.sold?' disabled':'')+'>'+(d.sold?'Agotado':'🛒 Comprar')+'</button></div>'
   }
   function tile(d,k){
@@ -63,7 +63,7 @@
     groups.forEach(function(g,gi){
       var ds=g.cards.map(parse),allPick=ds.length&&ds.every(function(d){return d.pick});
       if(allPick){
-        out+='<div class="nx-sec"><h3>'+(g.t||'Paquetes')+'</h3><div class="nx-dg">';
+        out+='<div class="nx-sec"><h3 class="nx-h3"><span>💎 '+(isFF&&/diamante/i.test(g.t)?'Diamantes de Free Fire':(g.t||'Paquetes'))+'</span></h3><div class="nx-dg">';
         ds.forEach(function(d,j){items.push(d);out+=dcard(d,items.length-1)});
         out+='</div></div>';
         if(first&&isFF){out+=promo()}first=false;
