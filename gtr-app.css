@@ -187,3 +187,13 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #nxBan .nb-b b{color:#f3ba2
 @media(min-width:1100px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dg{grid-template-columns:repeat(5,1fr)!important}}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-ht .nx-cta{display:inline-block!important;width:auto!important;align-self:flex-start!important;font-size:14px!important;padding:10px 16px!important}
 @media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hart{width:46%!important;right:170px!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside{right:18px!important}}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;background:url(/gtr-goat.webp) 28% 12%/auto 135% no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);z-index:0}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-ht{z-index:2!important;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{z-index:1!important}
+@media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{width:52%!important;background-size:auto 125%!important;background-position:24% 10%!important}}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero{min-height:250px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{background-size:auto 100%!important;background-position:0 0!important;width:75%!important}
+@media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{background-size:auto 125%!important;background-position:24% 10%!important;width:52%!important}}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{width:50%!important;opacity:.9}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{opacity:.7!important}
+@media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{width:46%!important;opacity:1}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{opacity:.55!important}}
