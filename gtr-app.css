@@ -228,3 +228,12 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{right:0!i
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside{background:linear-gradient(90deg,transparent,rgba(5,5,6,.55) 30%)!important;padding:0 6px!important;border-radius:0 24px 24px 0}
 @media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{right:0!important;width:58%!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside{width:26%!important}}
 @media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{right:16%!important;width:50%!important;background-size:cover!important;background-position:right center!important}html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside{width:24%!important}}
+@media(max-width:759px){
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hart{display:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero{min-height:230px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero::before{width:62%!important;opacity:.95!important;background-size:auto 100%!important;background-position:left bottom!important;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent)!important;mask-image:linear-gradient(90deg,#000 60%,transparent)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-ht{max-width:62%!important;padding:14px 12px!important;align-self:flex-end}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside{width:36%!important;right:8px!important;background:none!important;gap:10px!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside img:first-child{width:100%!important;max-height:50%!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-hside img.nx-slg{width:100%!important;max-height:34%!important}
+}
