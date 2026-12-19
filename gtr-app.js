@@ -166,7 +166,7 @@ window.GTR_EVENT_ON=true;
   var c=document.createElement('div');c.id='nxEv';
   c.innerHTML='<div class="rf-h"><span class="rf-gift">🏆</span><div><small>EVENTO · 16 al 25 de diciembre</small><b>El que más recargue gana 1,166 💎</b></div></div>'
    +'<div class="rf-cd"><div><b id="evD">--</b><i>días</i></div><div><b id="evH">--</b><i>horas</i></div><div><b id="evM">--</b><i>min</i></div><div><b id="evS">--</b><i>seg</i></div></div>'
-   +'<p class="rf-n">Cuentan solo las recargas hechas desde el 16 de diciembre con tu usuario de la tienda. Entre más recargues, más arriba subes.</p><div class="ev-top" id="evTop"><div class="ev-e">Aún nadie ha recargado. ¡Sé el primero en el ranking!</div></div>';
+   +'<p class="rf-n">Aquí salen todos los que han recargado. Cuentan solo las recargas hechas desde el 16 de diciembre con tu usuario de la tienda. Entre más recargues, más arriba subes.</p><div class="ev-top" id="evTop"><div class="ev-e">Aún nadie ha recargado. ¡Sé el primero en el ranking!</div></div>';
   var rf=document.getElementById('nxRf');top.insertBefore(c,rf||null);
   var $=function(i){return document.getElementById(i)};
   function tick(){var n=Date.now()+off;if(n>=END){c.querySelector('.rf-cd').innerHTML='<div class="rf-end">Evento terminado · ¡pronto anunciamos al ganador!</div>';return}
