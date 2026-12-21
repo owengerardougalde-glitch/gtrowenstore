@@ -1,18 +1,18 @@
 
 /* ===== Tema limpio: negro + naranja ===== */
-:root{--cl-or:#ff6a00;--cl-or2:#ff8a2a}
+:root{--cl-or:#ffffff;--cl-or2:#f2f2f2}
 
 @media(min-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
 @media(min-width:1100px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2{grid-column:span 1!important;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"top top" "amt art" "sub art" "stk stk" "buy buy" "add add";gap:2px 8px;align-items:end;padding:16px 16px 14px!important;background:#131315!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:22px!important;box-shadow:none!important;min-height:0!important;position:relative;overflow:hidden}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2:hover{border-color:rgba(255,106,0,.55)!important;transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,106,0,.15)!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.22),transparent 65%);pointer-events:none}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2:hover{border-color:rgba(255,255,255,.55)!important;transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.15)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);pointer-events:none}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-top{display:flex!important;grid-area:top;justify-content:space-between;align-items:center;margin-bottom:6px}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-brand{display:none!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-kind{font-size:10px!important;font-weight:800!important;letter-spacing:.6px;padding:4px 9px!important;border-radius:100px!important;background:rgba(255,255,255,.07)!important;color:#d9d6d1!important;-webkit-text-fill-color:#d9d6d1!important;border:0!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-kind.lim,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2.lim .fx-kind{background:rgba(255,106,0,.18)!important;color:#ff9a45!important;-webkit-text-fill-color:#ff9a45!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-kind.lim,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2.lim .fx-kind{background:rgba(255,255,255,.18)!important;color:#d9d9d9!important;-webkit-text-fill-color:#d9d9d9!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-art{display:block!important;grid-area:art;width:74px!important;height:74px!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;position:relative;align-self:center}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-art img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 6px 14px rgba(255,106,0,.35))}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-art img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 6px 14px rgba(255,255,255,.35))}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-qty{display:none!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-amt{grid-area:amt;display:flex;align-items:baseline;gap:5px;margin:4px 0 0!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-amt b{font-size:2rem!important;font-weight:900!important;letter-spacing:-1.2px;line-height:1;color:#fff!important;-webkit-text-fill-color:#fff!important}
@@ -24,19 +24,19 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-buy
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-pr{display:flex;flex-direction:column;gap:0}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-pr .price{font-size:1.35rem!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff!important;letter-spacing:-.4px}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .fx-pr .old{font-size:.72rem!important;color:#6f6c68!important;-webkit-text-fill-color:#6f6c68!important;text-decoration:line-through}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .save{font-size:.72rem!important;font-weight:800!important;padding:4px 9px!important;border-radius:100px!important;background:rgba(255,106,0,.16)!important;color:#ff9a45!important;-webkit-text-fill-color:#ff9a45!important;border:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .save{font-size:.72rem!important;font-weight:800!important;padding:4px 9px!important;border-radius:100px!important;background:rgba(255,255,255,.16)!important;color:#d9d9d9!important;-webkit-text-fill-color:#d9d9d9!important;border:0!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .of-b,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 .kind-b{display:none!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 button.add{grid-area:add;position:static!important;inset:auto!important;width:100%!important;height:auto!important;padding:12px!important;border-radius:14px!important;background:linear-gradient(135deg,#ff6a00,#ff8a2a)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;font-size:.85rem!important;opacity:1!important;box-shadow:0 8px 20px rgba(255,106,0,.3)!important;border:0!important;text-transform:none!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 button.add{grid-area:add;position:static!important;inset:auto!important;width:100%!important;height:auto!important;padding:12px!important;border-radius:14px!important;background:linear-gradient(135deg,#ffffff,#f2f2f2)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;font-size:.85rem!important;opacity:1!important;box-shadow:0 8px 20px rgba(255,255,255,.3)!important;border:0!important;text-transform:none!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2 button.add:hover{filter:brightness(1.08)}
 /* verificador de ID */
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .hero-card.ffhero{background:#131315!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:26px!important;padding:24px 20px!important;box-shadow:none!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .hero-card.ffhero h1{font-size:clamp(26px,6vw,36px)!important;line-height:1.1!important;letter-spacing:-1px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .hero-card.ffhero h1 span{color:#ff8a2a!important;-webkit-text-fill-color:#ff8a2a!important;background:none!important;display:block}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .pill{background:rgba(255,106,0,.14)!important;color:#ff9a45!important;-webkit-text-fill-color:#ff9a45!important;border:0!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .hero-card.ffhero h1 span{color:#f2f2f2!important;-webkit-text-fill-color:#f2f2f2!important;background:none!important;display:block}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .pill{background:rgba(255,255,255,.14)!important;color:#d9d9d9!important;-webkit-text-fill-color:#d9d9d9!important;border:0!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idbox{background:#0a0a0b!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;padding:14px!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idrow input{background:#131315!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:12px!important;color:#fff!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idrow input:focus{border-color:#ff6a00!important;outline:0!important;box-shadow:0 0 0 3px rgba(255,106,0,.2)!important}
-html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idrow .btn-primary{background:linear-gradient(135deg,#ff6a00,#ff8a2a)!important;border-radius:12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idrow input:focus{border-color:#ffffff!important;outline:0!important;box-shadow:0 0 0 3px rgba(255,255,255,.2)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .idrow .btn-primary{background:linear-gradient(135deg,#ffffff,#f2f2f2)!important;border-radius:12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #ffHero .zk-p{display:none!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2{grid-column:span 3!important}
 @media(min-width:760px){html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #grid article.card.ff2{grid-column:span 2!important}}

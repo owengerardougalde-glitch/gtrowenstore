@@ -189,3 +189,8 @@ window.GTR_EVENT_ON=true;
   main.appendChild(s);
   s.querySelector('.nb-a').addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('nxEv');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
+;(function(){/* B/N: texto oscuro sobre fondos blancos */
+var t=0;function L(c){var m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]<.5))return null;return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}
+function fix(){t=0;try{document.querySelectorAll('button,a,span,b,div,i,em,small').forEach(function(e){if(e.dataset.bwk||!e.offsetWidth||e.offsetWidth>600)return;var s=getComputedStyle(e),b=L(s.backgroundColor);if(b===null||b<.8)return;var f=L(s.webkitTextFillColor||s.color);if(f!==null&&f>.55){e.style.setProperty('color','#000','important');e.style.setProperty('-webkit-text-fill-color','#000','important');e.dataset.bwk='1'}})}catch(x){}}
+function q(){if(!t)t=setTimeout(fix,300)}
+new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});setTimeout(fix,800);setTimeout(fix,2500)})();
