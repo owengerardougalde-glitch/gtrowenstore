@@ -245,3 +245,8 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso .ga-tx span{color:#
 html,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body{background:#000!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body::before,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body::after{background:none!important;opacity:0!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body #nxEv{background:linear-gradient(135deg,#1a1a1a,#0a0a0a)!important;border-color:rgba(255,255,255,.35)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc{border:1.5px solid #d4a017!important;background:linear-gradient(160deg,#1c1505,#0a0a0a 60%)!important;box-shadow:0 0 16px rgba(245,197,66,.18)!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc b{color:#ffd45a!important;-webkit-text-fill-color:#ffd45a!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-dp strong{color:#ffc933!important;-webkit-text-fill-color:#ffc933!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-do u{background:#f5c542!important;color:#000!important;-webkit-text-fill-color:#000!important}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-buy,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-buy:hover{background:linear-gradient(90deg,#c8921a,#ffd45a,#c8921a)!important;color:#000!important;-webkit-text-fill-color:#000!important}
