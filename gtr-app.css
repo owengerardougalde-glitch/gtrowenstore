@@ -267,3 +267,20 @@ html[data-mode="light"] .nx-dc img,html[data-mode="light"] .nx-dc .nx-buy,html[d
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .wl-enter,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn.btn-primary{color:#000!important;-webkit-text-fill-color:#000!important}
 html[data-mode="light"] .nx-hero{filter:invert(1) hue-rotate(180deg)}
 html[data-mode="light"] .nx-hero img,html[data-mode="light"] .nx-hero::before{filter:none!important}
+/* ===== Chat en vivo ===== */
+#gtrChatBtn{position:fixed;right:16px;bottom:96px;z-index:9990;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#fff;color:#000;font-size:24px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .2s}
+#gtrChatBtn:active{transform:scale(.92)}
+#gtrChatDot{display:none;position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#e11;border:2px solid #fff}
+#gtrChat{position:fixed;right:16px;bottom:160px;z-index:9991;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 220px));display:none;flex-direction:column;border-radius:20px;background:#111;color:#f5f5f7;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif}
+#gtrChat.on{display:flex}
+#gtrChat .ch-h{display:flex;align-items:center;gap:8px;padding:14px 16px;background:#1c1c1e;border-bottom:1px solid rgba(255,255,255,.1)}
+#gtrChat .ch-h span{font-size:12px;color:#34c759;flex:1}
+#gtrChat .ch-h button{background:none;border:0;color:#aaa;font-size:18px;cursor:pointer}
+#gtrChat .ch-b{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+#gtrChat .ch-m{max-width:82%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.35;word-wrap:break-word}
+#gtrChat .ch-m.ag{background:#2c2c2e;align-self:flex-start;border-bottom-left-radius:6px}
+#gtrChat .ch-m.me{background:#f5c542;color:#000;align-self:flex-end;border-bottom-right-radius:6px}
+#gtrChat .ch-f{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.1);background:#1c1c1e}
+#gtrChat .ch-f input{flex:1;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:#000;color:#fff;padding:10px 14px;font-size:15px;outline:0}
+#gtrChat .ch-f button{border:0;border-radius:20px;background:#fff;color:#000;font-weight:700;padding:0 16px;cursor:pointer}
+html[data-mode="light"] #gtrChatBtn,html[data-mode="light"] #gtrChat{filter:invert(1) hue-rotate(180deg)}

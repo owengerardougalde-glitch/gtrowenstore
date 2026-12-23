@@ -205,3 +205,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* animaciones al hacer scroll */
 function rv(){if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');o.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.nx-dc,.nx-tile,.nx-row,#nxEv,#nxBan,.nx-sec,.nx-hero').forEach(function(e){if(!e.dataset.rv){e.dataset.rv='1';e.classList.add('rv');o.observe(e)}})}
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(rv,150)}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(rv,600)})();
+;(function(){/* Chat en vivo */
+var H='https://gtr-worker.anonimoustugfa.workers.dev',cid,last=0,open=false,tm,el={};
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+cid=g('gtr_cid');if(!cid){cid='';var a='abcdefghijklmnopqrstuvwxyz0123456789';for(var i=0;i<24;i++)cid+=a[Math.floor(Math.random()*36)];sv('gtr_cid',cid)}
+function post(p,b){return fetch(H+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(m){var d=document.createElement('div');d.className='ch-m '+(m.who==='c'?'me':'ag');d.innerHTML=esc(m.txt);el.box.appendChild(d);el.box.scrollTop=el.box.scrollHeight}
+function poll(){post('/w/chat/poll',{cid:cid,after:last}).then(function(r){(r.items||[]).forEach(function(m){if(m.id>last){last=m.id;add(m);if(!open&&m.who==='a')el.dot.style.display='block'}})}).catch(function(){})}
+function loop(){clearTimeout(tm);tm=setTimeout(function(){if(!document.hidden)poll();loop()},open?3500:20000)}
+function mk(){if(el.btn)return;var b=document.createElement('button');b.id='gtrChatBtn';b.type='button';b.setAttribute('aria-label','Chat en vivo');b.innerHTML='💬<i id="gtrChatDot"></i>';
+ var w=document.createElement('div');w.id='gtrChat';w.innerHTML='<div class="ch-h"><b>Chat en vivo</b><span>Atención 24/7</span><button type="button" id="gtrChatX" aria-label="Cerrar">✕</button></div><div class="ch-b" id="gtrChatBox"><div class="ch-m ag">¡Hola! 👋 Escríbenos tu consulta y te respondemos aquí. Si no estamos conectados, también te contestamos por WhatsApp.</div></div><form class="ch-f" id="gtrChatF"><input id="gtrChatI" maxlength="500" placeholder="Escribe tu mensaje…" autocomplete="off"><button type="submit">Enviar</button></form>';
+ document.body.appendChild(b);document.body.appendChild(w);el.btn=b;el.box=w.querySelector('#gtrChatBox');el.dot=b.querySelector('#gtrChatDot');
+ b.onclick=function(){open=!open;w.classList.toggle('on',open);el.dot.style.display='none';if(open){poll();setTimeout(function(){w.querySelector('#gtrChatI').focus()},200)}loop()};
+ w.querySelector('#gtrChatX').onclick=function(){open=false;w.classList.remove('on');loop()};
+ w.querySelector('#gtrChatF').onsubmit=function(e){e.preventDefault();var i=w.querySelector('#gtrChatI'),t=i.value.trim();if(!t)return;i.value='';add({who:'c',txt:t});var nm='';try{nm=window.GTR_USER||''}catch(x){}post('/w/chat/send',{cid:cid,text:t,name:nm}).then(function(r){if(!r.ok)add({who:'a',txt:r.message||'No se pudo enviar. Escríbenos por WhatsApp.'})}).catch(function(){add({who:'a',txt:'Sin conexión. Intenta de nuevo.'})});setTimeout(poll,1200)}
+ poll();loop()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk()})();

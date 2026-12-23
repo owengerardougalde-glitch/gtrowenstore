@@ -3,3 +3,4 @@ Allow: /
 Disallow: /gtr-admin.html
 Disallow: /asignar.html
 Sitemap: https://gtrowen.store/sitemap.xml
+Disallow: /gtr-staff.html
