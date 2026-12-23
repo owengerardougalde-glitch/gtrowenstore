@@ -284,3 +284,4 @@ html[data-mode="light"] .nx-hero img,html[data-mode="light"] .nx-hero::before{fi
 #gtrChat .ch-f input{flex:1;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:#000;color:#fff;padding:10px 14px;font-size:15px;outline:0}
 #gtrChat .ch-f button{border:0;border-radius:20px;background:#fff;color:#000;font-weight:700;padding:0 16px;cursor:pointer}
 html[data-mode="light"] #gtrChatBtn,html[data-mode="light"] #gtrChat{filter:invert(1) hue-rotate(180deg)}
+#gtrChat .ch-f input{min-width:0}#gtrChat .ch-f{box-sizing:border-box;width:100%}#gtrChat .ch-f button{flex:none}
