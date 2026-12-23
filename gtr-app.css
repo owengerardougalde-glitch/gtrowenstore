@@ -250,3 +250,20 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc b{color:#ffd45a!impo
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-dp strong{color:#ffc933!important;-webkit-text-fill-color:#ffc933!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-do u{background:#f5c542!important;color:#000!important;-webkit-text-fill-color:#000!important}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-buy,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-dc .nx-buy:hover{background:linear-gradient(90deg,#c8921a,#ffd45a,#c8921a)!important;color:#000!important;-webkit-text-fill-color:#000!important}
+/* ===== Estilo tipo Apple + animaciones ===== */
+html,html body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+header,.topnav{-webkit-backdrop-filter:saturate(180%) blur(22px)!important;backdrop-filter:saturate(180%) blur(22px)!important}
+#gtrMode{font-size:18px;line-height:1;margin-right:8px;cursor:pointer}
+.nx-dc,.nx-tile,.nx-buy,.cart-btn,.topnav button{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,opacity .25s!important}
+@media(hover:hover){.nx-dc:hover{transform:translateY(-4px)}}
+.nx-buy:active,.cart-btn:active,.topnav button:active{transform:scale(.96)}
+.rv{opacity:0;transform:translateY(18px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== Modo claro (invierte la paleta, imágenes intactas) ===== */
+html[data-mode="light"]{filter:invert(1) hue-rotate(180deg);background:#fff}
+html[data-mode="light"] img,html[data-mode="light"] video,html[data-mode="light"] iframe,html[data-mode="light"] .nx-hero::before,html[data-mode="light"] .nx-da,html[data-mode="light"] .gtr-aviso,html[data-mode="light"] #nxEv .ev-medal,html[data-mode="light"] .nx-buy,html[data-mode="light"] .nx-dc{filter:invert(1) hue-rotate(180deg)}
+html[data-mode="light"] .nx-dc img,html[data-mode="light"] .nx-dc .nx-buy,html[data-mode="light"] .nx-da{filter:none}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .wl-enter,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn.btn-primary{color:#000!important;-webkit-text-fill-color:#000!important}
+html[data-mode="light"] .nx-hero{filter:invert(1) hue-rotate(180deg)}
+html[data-mode="light"] .nx-hero img,html[data-mode="light"] .nx-hero::before{filter:none!important}
