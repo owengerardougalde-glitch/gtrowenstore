@@ -341,3 +341,10 @@ html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-chi
 #acM input,#acM textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,215,110,.3);background:#000;color:#fff;font:inherit}
 #acM .ac-pv{display:flex;gap:6px;margin:6px 0}#acM .ac-pv img{width:25%;border-radius:8px}
 #acM .ac-pr strong{font-size:26px;color:#ffd23f}#acM .ac-pr small{font-size:13px;color:#cfc7a8}
+
+/* ===== rendimiento: sin fondo fijo ni blur en cada tarjeta ===== */
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body{background:#050403!important;background-attachment:scroll!important}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 85% -5%,rgba(255,196,40,.26),transparent 60%),radial-gradient(700px 520px at -10% 40%,rgba(255,150,10,.16),transparent 62%),radial-gradient(800px 600px at 100% 90%,rgba(255,214,102,.14),transparent 60%);transform:translateZ(0)}
+html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-dc,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-tile,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-row,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxEv,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-promo,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxBan>*,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-chips>*,html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .gtr-aviso,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .hero-card,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .idbox,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .walbar,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .promo,#nxAcc .ac-c{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nx-dc::after,.nx-tile::after,#nxEv::after{display:none!important}
+#nxAcc .ac-c,.nx-dc,.nx-tile{contain:layout paint}
