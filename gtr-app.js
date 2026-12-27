@@ -265,3 +265,20 @@ function sell(){var u='';try{u=window.GTR_USER||''}catch(e){}if(!u){alert('Prime
   fetch(H+'/w/acc-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:u,title:m.querySelector('#asT').value,level:m.querySelector('#asL').value,price:m.querySelector('#asP').value,contact:m.querySelector('#asC').value,descr:m.querySelector('#asD').value,imgs:imgs})}).then(function(r){return r.json()}).then(function(r){b.disabled=false;msg.textContent=r.ok?'✅ '+r.message:(r.message||'Error al enviar.');if(r.ok)setTimeout(function(){m.remove()},2500)}).catch(function(){b.disabled=false;msg.textContent='Sin conexión. Intenta de nuevo.'})}}
 function go(){var n=0,t=setInterval(function(){n++;if(document.getElementById('nxTop')||n>14){clearInterval(t);load()}},600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+;(function(){/* Subir evolutivas */
+var CODES=['EV1','EV2','EV3','EV4','EV5'];
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function idx(c){for(var i=0;i<P.length;i++)if(P[i][8]===c)return i;return -1}
+function price(c){var out={loc:'',usd:''};try{var t=TIER[c].split('|')[0].split(','),k=CUR.indexOf(cur),u=PRECIOS_USD[c][0];out.usd='$'+Number(u).toFixed(2).replace(/\.00$/,'')+' USD';if(cur!=='USD'&&k>=0){out.loc=(SYM[cur]||'')+Number(t[k]).toLocaleString()+' '+cur}}catch(e){}return out}
+function btn(){if(document.getElementById('nxEvoBtn'))return;var top=document.getElementById('nxTop');if(!top||idx('EV1')<0)return;var b=document.createElement('button');b.type='button';b.id='nxEvoBtn';b.innerHTML='<span class="ab-i">🚀</span><span class="ab-t"><b>Sube tus evolutivas al 7</b><small>Por ID · Seguro · Sin pedir cuenta · desde $9 USD</small></span><span class="ab-a">›</span>';b.onclick=open;
+ var a=document.getElementById('nxAccBtn'),ch=top.querySelector('.nx-chips');if(a&&a.parentNode)a.parentNode.insertBefore(b,a.nextSibling);else if(ch&&ch.parentNode)ch.parentNode.insertBefore(b,ch.nextSibling);else top.appendChild(b)}
+function open(){var o=document.getElementById('evPg');if(o)o.remove();var p=document.createElement('div');p.id='evPg';
+ p.innerHTML='<div class="ev-top"><button type="button" class="ev-back">‹ Volver al menú</button></div><img class="ev-ban" src="/gtr-evo-banner.webp" alt="Sube tus evolutivas al 7 · GTROWEN STORE"><div class="ev-hd"><h1>🚀 Subir <span>evolutivas</span></h1><p>Elige tu paquete. Lo hacemos <b>por ID</b>, de forma segura y sin pedirte la cuenta. Precio en tu moneda.</p></div><div class="ev-gr" id="evGr"></div><p class="ev-n">*Aplica para armas de 7 niveles (1,450 tokens). Para armas de 8 niveles consulta el precio por WhatsApp.</p><button type="button" class="ev-back ev-back2">‹ Volver al menú</button>';
+ document.body.appendChild(p);document.documentElement.style.overflow='hidden';
+ function fill(){document.getElementById('evGr').innerHTML=CODES.map(function(c,n){var i=idx(c);if(i<0)return'';var e=P[i],pr=price(c);return'<article class="ev-c'+(n===0?' top':'')+'">'+(n===0?'<em>⭐ Más completo</em>':'')+'<img loading="lazy" src="/gtr-evo.webp" alt=""><h3>'+esc(e[2])+'</h3><p>'+esc(e[3])+'</p><div class="ev-p"><strong>'+esc(pr.loc||pr.usd)+'</strong>'+(pr.loc?'<small>'+esc(pr.usd)+'</small>':'')+'</div><button type="button" class="ev-buy" data-c="'+c+'">🛒 Comprar</button></article>'}).join('')}
+ fill();
+ function close(){p.remove();document.documentElement.style.overflow=''}
+ [].forEach.call(p.querySelectorAll('.ev-back'),function(b){b.onclick=close});
+ p.querySelector('#evGr').onclick=function(e){var b=e.target.closest('.ev-buy');if(!b)return;var i=idx(b.dataset.c);if(i<0)return;cart.push(i);renderCart();toast('Agregado al carrito ⚡ · '+P[i][2]);b.textContent='✅ Agregado';setTimeout(function(){b.textContent='🛒 Comprar'},1600)}}
+function go(){var n=0,t=setInterval(function(){n++;btn();if(document.getElementById('nxEvoBtn')||n>20)clearInterval(t)},700)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
