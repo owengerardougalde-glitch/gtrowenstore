@@ -380,10 +380,46 @@ html#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-dc,html#gtrp#gtrp.bill.bil
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body *,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body *::before,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body header,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body nav.topnav,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .bnm,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .toast,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #acPg .pg-top{-webkit-backdrop-filter:blur(16px) saturate(160%)!important;backdrop-filter:blur(16px) saturate(160%)!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn-primary,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn::before,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .btn::after,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-buy,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-cta{animation:none!important}
-html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAcc,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-sec,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body section.how,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .after-cat,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body footer,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxBan{content-visibility:auto;contain-intrinsic-size:auto 420px}
 #gtrChat,#acM{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-img{content-visibility:auto}
 
 #acPg .pg-back{font-size:15px!important;font-weight:700;border:1px solid rgba(255,215,110,.5)!important;border-radius:14px;padding:8px 12px!important;background:rgba(255,210,100,.1)!important}
 #acPg .pg-menu{display:block;margin:18px 16px 0;width:calc(100% - 32px);padding:13px;border-radius:16px;border:1px solid rgba(255,215,110,.5);background:rgba(255,210,100,.1);color:#ffe9a0;font-weight:700;font-size:15px;cursor:pointer}
 html#gtrp#gtrp.bill.bill.bill.bill.bill.bill.nx body .nx-hero .nx-cta{display:none!important}
+
+/* ===== ESTÉTICA v2: pulido premium negro/dorado ===== */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title{border-left:0!important;padding-left:0!important;position:relative;margin:34px 0 14px!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title::after{content:"";display:block;height:3px;width:64px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#ffd23f,rgba(255,210,63,0))}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title h2,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body h2#secTitle{letter-spacing:-.02em!important;font-weight:800!important;font-size:24px!important;background:linear-gradient(180deg,#fff7d1,#ffd23f 70%,#e0a000);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .pr-h h2{letter-spacing:-.02em!important;font-weight:800!important;color:#fff3c4!important;-webkit-text-fill-color:#fff3c4!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn b,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn small,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn .ab-a,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn .ab-i{color:#1a1200!important;-webkit-text-fill-color:#1a1200!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn{max-width:520px;margin:16px auto!important}
+@media(max-width:760px){html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn{max-width:none}}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #nxAccBtn:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),0 12px 34px rgba(255,190,30,.55)!important}
+/* barra de navegación: activo dorado */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .topnav button.on,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body nav.topnav button.on{background:linear-gradient(180deg,#fff1a8,#ffd23f 45%,#e0a000)!important;color:#1a1200!important;-webkit-text-fill-color:#1a1200!important;border-color:rgba(255,244,190,.9)!important;box-shadow:0 4px 16px rgba(255,190,30,.4)!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .topnav button.on *{color:#1a1200!important;-webkit-text-fill-color:#1a1200!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .topnav button:not(.on){color:#d9cfa6!important;-webkit-text-fill-color:#d9cfa6!important}
+/* header */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body header{border-bottom:1px solid rgba(255,215,110,.3)!important;background:linear-gradient(180deg,rgba(30,22,6,.92),rgba(8,6,2,.85))!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#ffd23f,transparent);opacity:.7}
+/* tarjetas de diamantes: más aire, imagen luminosa y precio protagonista */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-dc{border-radius:24px!important;padding-bottom:14px!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-dc:hover{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 18px 44px rgba(255,180,20,.25)!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-dc img{filter:drop-shadow(0 10px 22px rgba(255,170,20,.35))}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-buy{border-radius:16px!important;font-weight:800!important;letter-spacing:.2px;min-height:48px}
+/* chips y plataformas */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .nx-chips>*{font-weight:700!important;letter-spacing:.1px}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #platRail .pr-i:hover,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #platRail button:hover{transform:translateY(-3px)}
+/* buscador */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body input[type="search"],html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #q,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .search input{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,215,110,.3)!important;border-radius:16px!important;color:#fff3c4!important;-webkit-text-fill-color:#fff3c4!important}
+/* aviso, saldo y botones secundarios */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .walbar .btn:not(.btn-primary),html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .wal-ac button:not(.btn-primary){background:rgba(255,210,100,.1)!important;border:1px solid rgba(255,215,110,.45)!important;color:#ffe9a0!important;-webkit-text-fill-color:#ffe9a0!important}
+/* animación sutil de entrada para secciones */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title{animation:none}
+::selection{background:#ffd23f;color:#000}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,210,100,.35);border-radius:8px}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title::before{display:none!important;content:none!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .section-title::after{background:linear-gradient(90deg,#ffd23f,rgba(255,210,63,0))!important;width:64px!important;height:3px!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .search input,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body input[type="search"],html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body #q{border:0!important;background:transparent!important;box-shadow:none!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .search,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .searchbox,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill body .sb{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,215,110,.3)!important;border-radius:16px!important}

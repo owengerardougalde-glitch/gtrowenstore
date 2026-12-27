@@ -158,7 +158,7 @@ var DIAL={'1':['🇺🇸','Estados Unidos / Canadá'],'31':['🇳🇱','Países 
 })();
 
 /* ===== Evento: top recargador 16-25 dic ===== */
-window.GTR_EVENT_ON=true;
+window.GTR_EVENT_ON=false;
 (function(){
   if(!window.GTR_EVENT_ON)return;
   var HOSTS=['https://gtr-recargas-america.anonimoustugfa.workers.dev','https://gtr-worker.anonimoustugfa.workers.dev'],top=document.getElementById('nxTop');if(!top)return;
