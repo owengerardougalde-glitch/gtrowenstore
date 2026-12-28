@@ -41,7 +41,7 @@
   }
   var DMI=['/gtr-dm-1.webp?v=2','/gtr-dm-2.webp?v=2','/gtr-dm-3.webp?v=2','/gtr-dm-4.webp?v=2','/gtr-dm-5.webp?v=2'];
   function dcard(d,k){var di=d.dmi!=null?d.dmi:-1;if(di>=0)d.img=DMI[Math.min(di,4)];
-    return '<div class="nx-dc'+(d.sold?' sold':'')+'" data-k="'+k+'"><div class="nx-da">'+(d.img?'<img src="'+d.img+'" alt="" loading="lazy">':'<i class="fa-solid fa-gem"></i>')+(d.hot&&!d.sold?'<em>🔥 Popular</em>':'')+'</div><b>'+d.name+'</b>'
+    return '<div class="nx-dc'+(d.sold?' sold':'')+'" data-k="'+k+'"><div class="nx-da">'+(d.img?'<img src="'+d.img+'" alt="" loading="lazy">':'<i class="fa-solid fa-gem"></i>')+(d.hot&&!d.sold?'<em>🔥 Popular</em>':'')+'</div><b>'+d.name+'</b>'+(d.evo&&d.sub?'<small class="nx-sb">'+d.sub+'</small>':'')
       +'<div class="nx-dp"><strong>'+d.price+'</strong>'+(d.usd?'<span class="nx-us">'+d.usd+'</span>':'')+'</div>'+((d.old||d.save)&&!d.sold?'<div class="nx-do">'+(d.old?'<s>'+d.old+'</s>':'')+(d.save?'<u>'+d.save+'</u>':'')+'</div>':'')+pill(d)
       +'<button type="button" class="nx-buy" data-k="'+k+'"'+(d.sold?' disabled':'')+'>'+(d.sold?'Agotado':'🛒 Comprar')+'</button></div>'
   }
@@ -63,9 +63,10 @@
     items=[];var isFF=typeof cat==='string'&&cat.indexOf('ff')===0,first=true,pk=null;
     groups.forEach(function(g,gi){
       var ds=g.cards.map(parse),allPick=ds.length&&ds.every(function(d){return d.pick});
-      if(allPick){
-        out+='<div class="nx-sec"><h3 class="nx-h3"><span>💎 '+(isFF&&/diamante/i.test(g.t)?'Diamantes de Free Fire':(g.t||'Paquetes'))+'</span></h3><div class="nx-dg">';
-        ds.forEach(function(d,j){if(/diamantes/i.test(d.name)&&!d.lim&&isFF)d.dmi=j;items.push(d);out+=dcard(d,items.length-1)});
+      var isEv=/Subir evolutivas/i.test(g.t);
+      if(allPick||isEv){
+        out+='<div class="nx-sec"><h3 class="nx-h3"><span>'+(isEv?'🚀 Subir evolutivas':'💎 '+(isFF&&/diamante/i.test(g.t)?'Diamantes de Free Fire':(g.t||'Paquetes')))+'</span></h3><div class="nx-dg">';
+        ds.forEach(function(d,j){if(isEv){d.img='/gtr-evo.webp';d.evo=1;d.old='';d.save=''}if(/diamantes/i.test(d.name)&&!d.lim&&isFF)d.dmi=j;items.push(d);out+=dcard(d,items.length-1)});
         out+='</div></div>';
         if(first&&isFF){out+=promo()}first=false;
       }else if(g.t){
@@ -232,7 +233,7 @@ function load(cb){fetch(H+'/w/accounts').then(function(r){return r.json()}).then
 function render(){['nxAcc','nxAccBtn'].forEach(function(id){var o=document.getElementById(id);if(o)o.remove()});
  var n=items.length,top=document.getElementById('nxTop');if(!top)return;
  var b=document.createElement('button');b.type='button';b.id='nxAccBtn';b.innerHTML='<span class="ab-i">🎮</span><span class="ab-t"><b>Vender mi cuenta / Comprar</b><small>Cuentas de Free Fire'+(n?' · '+n+' disponible'+(n>1?'s':''):'')+'</small></span><span class="ab-a">›</span>';b.onclick=openPage;
- var ch=top.querySelector('.nx-chips');(ch&&ch.parentNode?ch.parentNode.insertBefore(b,ch.nextSibling):top.insertBefore(b,top.firstChild));
+ var bs=document.getElementById('nxBsBtn');if(bs&&bs.parentNode)bs.parentNode.insertBefore(b,bs.nextSibling);else top.insertBefore(b,top.firstChild);
 }
 function modal(html,cls){var m=document.createElement('div');m.id='acM';if(cls)m.className=cls;m.innerHTML='<div class="ac-b"><button type="button" class="ac-x" aria-label="Cerrar">✕</button>'+html+'</div>';m.onclick=function(e){if(e.target===m||e.target.classList.contains('ac-x'))m.remove()};document.body.appendChild(m);return m}
 function openPage(){var o=document.getElementById('acPg');if(o)o.remove();var p=document.createElement('div');p.id='acPg';
@@ -272,7 +273,7 @@ var CODES=['EV1','EV2','EV3','EV4','EV5'];
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function idx(c){for(var i=0;i<P.length;i++)if(P[i][8]===c)return i;return -1}
 function price(c){var out={loc:'',usd:''};try{var t=TIER[c].split('|')[0].split(','),k=CUR.indexOf(cur),u=PRECIOS_USD[c][0];out.usd='$'+Number(u).toFixed(2).replace(/\.00$/,'')+' USD';if(cur!=='USD'&&k>=0){out.loc=(SYM[cur]||'')+Number(t[k]).toLocaleString()+' '+cur}}catch(e){}return out}
-function btn(){if(document.getElementById('nxEvoBtn'))return;var top=document.getElementById('nxTop');if(!top||idx('EV1')<0)return;var b=document.createElement('button');b.type='button';b.id='nxEvoBtn';b.innerHTML='<span class="ab-i">🚀</span><span class="ab-t"><b>Sube tus evolutivas al 7</b><small>Por ID · Seguro · Sin pedir cuenta · desde $9 USD</small></span><span class="ab-a">›</span>';b.onclick=open;
+function btn(){return;if(document.getElementById('nxEvoBtn'))return;var top=document.getElementById('nxTop');if(!top||idx('EV1')<0)return;var b=document.createElement('button');b.type='button';b.id='nxEvoBtn';b.innerHTML='<span class="ab-i">🚀</span><span class="ab-t"><b>Sube tus evolutivas al 7</b><small>Por ID · Seguro · Sin pedir cuenta · desde $9 USD</small></span><span class="ab-a">›</span>';b.onclick=open;
  var a=document.getElementById('nxAccBtn'),ch=top.querySelector('.nx-chips');if(a&&a.parentNode)a.parentNode.insertBefore(b,a.nextSibling);else if(ch&&ch.parentNode)ch.parentNode.insertBefore(b,ch.nextSibling);else top.appendChild(b)}
 function open(){var o=document.getElementById('evPg');if(o)o.remove();var p=document.createElement('div');p.id='evPg';
  p.innerHTML='<div class="ev-top"><button type="button" class="ev-back">‹ Volver al menú</button></div><img class="ev-ban" src="/gtr-evo-banner.webp" alt="Sube tus evolutivas al 7 · GTROWEN STORE"><div class="ev-hd"><h1>🚀 Subir <span>evolutivas</span></h1><p>Elige tu paquete. Lo hacemos <b>por ID</b>, de forma segura y sin pedirte la cuenta. Precio en tu moneda.</p></div><div class="ev-gr" id="evGr"></div><p class="ev-n">*Aplica para armas de 7 niveles (1,450 tokens). Para armas de 8 niveles consulta el precio por WhatsApp.</p><button type="button" class="ev-back ev-back2">‹ Volver al menú</button>';
@@ -290,7 +291,7 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return
 function api(p,b){return fetch(H+p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(function(r){return r.json()})}
 function load(cb){api('/w/bs/teams').then(function(r){teams=r.teams||[];cb&&cb();upd()}).catch(function(){cb&&cb()})}
 function upd(){var b=document.getElementById('nxBsBtn');if(b){var s=b.querySelector('small');if(s&&OPEN)s.textContent=teams.length?teams.length+' equipo'+(teams.length>1?'s':'')+' inscrito'+(teams.length>1?'s':'')+' · Únete o crea el tuyo':'Sé el primero: crea tu equipo'}}
-function banner(){if(window.GTR_BS_ON===false)return;if(document.getElementById('nxBsBtn'))return;var top=document.getElementById('nxTop');if(!top)return;var b=document.createElement('button');b.type='button';b.id='nxBsBtn';b.innerHTML='<span class="bs-i">⚔️</span><span class="bs-t"><em>EVENTO · BRAWL STARS</em><b>Torneo de equipos 3 vs 3</b><small>'+(OPEN?'Únete o crea el tuyo':'Inscripciones cerradas · edita tu equipo')+'</small></span><span class="bs-a">'+(OPEN?'Participo ›':'Ver ›')+'</span>';b.onclick=openPg;top.insertBefore(b,top.firstChild);load()}
+function banner(){if(window.GTR_BS_ON===false)return;if(document.getElementById('nxBsBtn'))return;var top=document.getElementById('nxTop');if(!top)return;var b=document.createElement('button');b.type='button';b.id='nxBsBtn';b.innerHTML='<span class="bs-i">⚔️</span><span class="bs-t"><em>EVENTO · BRAWL STARS</em><b>Torneo de equipos 3 vs 3</b><small>'+(OPEN?'Únete o crea el tuyo':'Inscripciones cerradas · edita tu equipo')+'</small></span><span class="bs-a">'+(OPEN?'Participo ›':'Ver ›')+'</span>';b.onclick=openPg;top.insertBefore(b,top.firstChild);var ac=document.getElementById('nxAccBtn');if(ac)top.insertBefore(ac,b.nextSibling);load()}
 function card(t){var mem=t.members.map(function(m){return'<li>'+(m.o?'👑 ':'🎮 ')+esc(m.n)+'</li>'}).join('');return'<article class="bs-c'+(t.full?' full':'')+'"><div class="bs-h"><b>'+esc(t.name)+'</b><span class="bs-b '+(t.full?'ok':'op')+'">'+(t.full?'Completo 3/3':'Faltan '+(3-t.count)+' · '+t.count+'/3')+'</span></div><ul>'+mem+'</ul>'+(t.full||!OPEN?'':'<button type="button" class="bs-join" data-id="'+t.id+'" data-n="'+esc(t.name)+'">➕ Unirme a este equipo</button>')+'</article>'}
 function openPg(){var o=document.getElementById('bsPg');if(o)o.remove();var p=document.createElement('div');p.id='bsPg';
  p.innerHTML='<div class="bs-top"><button type="button" class="bs-back">‹ Volver al menú</button></div><div class="bs-hero"><div class="bs-big">⚔️</div><h1>Torneo <span>3 vs 3</span></h1><p>Brawl Stars · Equipos de <b>3 jugadores</b>: el creador y 2 más. Crea tu equipo o únete a uno que esté incompleto.</p>'+(OPEN?'<button type="button" class="bs-new">🔥 Participo · Crear mi equipo</button>':'<p><b style="color:#ffd23f">🔒 Inscripciones cerradas</b></p>')+'<button type="button" class="bs-edit bs-new" style="margin-top:10px">✏️ Editar mi equipo / añadir integrante</button><br><button type="button" class="bs-leave" style="margin-top:10px">🚪 Salir de mi equipo</button></div><div class="bs-fl"><button type="button" data-f="all" class="on">Todos</button><button type="button" data-f="open">Incompletos (buscan jugadores)</button><button type="button" data-f="full">Completos</button></div><div class="bs-gr" id="bsGr"></div><button type="button" class="bs-back bs-back2">‹ Volver al menú</button>';
