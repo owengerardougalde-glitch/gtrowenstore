@@ -471,3 +471,5 @@ html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp.bill.bill.bill.bill.bill.bill 
 #bsM .bs-x{position:absolute;top:10px;right:12px;border:0;border-radius:50%;width:34px;height:34px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 #bsM .bs-s{font-size:12px;color:#a99f7c;margin:4px 0}#bsM .bs-rd{display:flex;gap:8px}#bsM .bs-rd button{flex:1;padding:11px 6px;border-radius:12px;border:1px solid rgba(255,215,110,.35);background:rgba(255,210,100,.07);color:#ffe9a0;font-weight:700;font-size:13px;cursor:pointer}#bsM .bs-rd button.on{background:#ffd23f;color:#1a1200}
 #bsM .hide{display:none}#bsM .bs-go{width:100%;margin-top:14px}#bsM .bs-msg{text-align:center;font-size:14px;min-height:20px;margin:8px 0 0}
+#bsM .bs-row{display:flex;gap:6px}#bsM .bs-rm{flex:none;padding:0 12px;border-radius:12px;border:1px solid rgba(255,120,120,.5);background:rgba(255,80,80,.12);color:#ffb0b0;cursor:pointer}
+#bsPg .bs-edit{background:rgba(255,210,100,.12)!important;color:#ffe9a0!important;border:1px solid rgba(255,215,110,.55)!important;box-shadow:none!important}
