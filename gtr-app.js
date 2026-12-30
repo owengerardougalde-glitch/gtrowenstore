@@ -197,11 +197,11 @@ function q(){if(!t)t=setTimeout(fix,300)}
 setTimeout(fix,1200);setTimeout(fix,3500);setTimeout(fix,7000)})();
 ;(function(){/* PWA + modo claro/oscuro */
 try{if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}catch(e){}
-var K='gtr_mode',h=document.documentElement;
+var K='gtr_mode2',h=document.documentElement;
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
-function set(m){h.setAttribute('data-mode',m);try{localStorage.setItem(K,m)}catch(e){}var b=document.getElementById('gtrMode');if(b)b.textContent=m==='light'?'☀️':'🌙';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=m==='light'?'#ffffff':'#000000'}
-var m=get()||'dark';h.setAttribute('data-mode',m);
-function ini(){set(h.getAttribute('data-mode'));var b=document.getElementById('gtrMode');if(b&&!b.dataset.on){b.dataset.on='1';b.addEventListener('click',function(){set(h.getAttribute('data-mode')==='light'?'dark':'light')})}}
+function set(m){h.setAttribute('data-mode',m);try{localStorage.setItem(K,m)}catch(e){}var b=document.getElementById('gtrMode');if(b)b.textContent=m==='clean'?'🌙':'☀️';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=m==='clean'?'#f3f5fb':'#000000'}
+var m=get()||'clean';h.setAttribute('data-mode',m);
+function ini(){set(h.getAttribute('data-mode'));var b=document.getElementById('gtrMode');if(b&&!b.dataset.on){b.dataset.on='1';b.addEventListener('click',function(){set(h.getAttribute('data-mode')==='clean'?'dark':'clean')})}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 /* animaciones al hacer scroll */
 function rv(){if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');o.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.nx-dc,.nx-tile,.nx-row,#nxEv,#nxBan,.nx-sec,.nx-hero').forEach(function(e){if(!e.dataset.rv){e.dataset.rv='1';e.classList.add('rv');o.observe(e)}})}
