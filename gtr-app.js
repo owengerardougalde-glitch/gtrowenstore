@@ -321,3 +321,14 @@ function edit(done){var m=modal('<h3>Editar mi equipo ✏️</h3><label>Número 
  m.querySelector('#beGo').onclick=function(){ph=m.querySelector('#beP').value;var msg=m.querySelector('#beMsg');msg.textContent='Buscando…';api('/w/bs/mine',{phone:ph}).then(function(r){if(r.ok)show(r.team);else msg.textContent=r.message||'Error'}).catch(function(){msg.textContent='Sin conexión.'})}}
 function go(){if(window.GTR_BS_ON===false)return;var n=0,t=setInterval(function(){n++;banner();if(document.getElementById('nxBsBtn')||n>20)clearInterval(t)},600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+;(function(){/* +3% comisión Yape / Banrural */
+var SUR=['YAPE','BANRURAL'];
+function on(){var m=document.getElementById('pMethod');return m&&SUR.indexOf(m.value)>-1}
+function patch(){
+ if(typeof renderCart!=='function'||renderCart._s)return;
+ var rc=renderCart;window.renderCart=renderCart=function(){rc.apply(this,arguments);try{if(!on())return;var a=idx(),t=cart.reduce(function(s,i){return s+P[i].price[a]},0)*1.03;t=typeof redondear==='function'?redondear(t,cur):t;document.getElementById('cTotal').textContent=fmtRaw(t)}catch(e){}};
+ renderCart._s=1;
+ var up=updatePay;window.updatePay=updatePay=function(){up.apply(this,arguments);try{var b=document.getElementById('payBox');if(on()&&b){b.insertAdjacentHTML('beforeend','<div class="sur" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(255,200,40,.12);font-size:12.5px">ℹ️ Este método incluye <b>3% de comisión</b>; ya está sumado al total.</div>')}renderCart()}catch(e){}};
+ updatePay._s=1}
+function go(){patch();var m=document.getElementById('pMethod');if(m&&!m._sur){m._sur=1;m.addEventListener('change',function(){try{renderCart()}catch(e){}})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300)});else setTimeout(go,300)})();
