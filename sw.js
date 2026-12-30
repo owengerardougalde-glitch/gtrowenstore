@@ -1,5 +1,5 @@
 /* GTROWEN service worker: red primero para páginas y código; caché para imágenes. No toca APIs. */
-const V='gtr-v1',IMG=V+'-img';
+const V='gtr-v2',IMG=V+'-img';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>!x.startsWith(V)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
