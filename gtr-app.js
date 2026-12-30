@@ -332,3 +332,10 @@ function patch(){
  updatePay._s=1}
 function go(){patch();var m=document.getElementById('pMethod');if(m&&!m._sur){m._sur=1;m.addEventListener('change',function(){try{renderCart()}catch(e){}})}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300)});else setTimeout(go,300)})();
+
+;(function(){/* Hero NOVA */
+function mk(){var top=document.getElementById('nxTop');if(!top||document.getElementById('nvHero'))return;
+ var s=document.createElement('section');s.id='nvHero';
+ s.innerHTML='<img class="nv-goat" src="/gtr-goat-full.webp" alt="" loading="eager"><span class="nv-pill"><i></i> Entrega automática · 24/7</span><h1>Recarga <em>diamantes</em> en segundos</h1><p>Free Fire, streaming y más. Paga en tu moneda.</p><div class="nv-cta"><a class="nv-a" href="#nxView">💎 Ver diamantes</a><a href="#platRail">🎮 Más juegos</a></div><div class="nv-st"><div><b>+1,500</b><small>ventas al mes</small></div><div><b>24/7</b><small>soporte real</small></div><div><b>11</b><small>monedas</small></div></div>';
+ top.appendChild(s)}
+var n=0,t=setInterval(function(){mk();if(document.getElementById('nvHero')||++n>30)clearInterval(t)},300)})();
