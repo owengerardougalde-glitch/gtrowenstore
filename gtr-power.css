@@ -12,7 +12,7 @@ header #gtrMode{display:none!important}
 #pwSw{flex:none;border:0;border-radius:14px;padding:11px 14px;font-weight:800;font-size:13px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 10px 22px rgba(99,102,241,.4)}
 #pwOv{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100010;opacity:0;visibility:hidden;transition:.3s}
 #pwOv.on{opacity:1;visibility:visible}
-#pwPn{position:fixed;top:0;right:0;height:100%;width:min(320px,86vw);z-index:100011;background:#12121a;color:#fff;border-left:1px solid rgba(255,255,255,.1);padding:20px 16px 24px;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;font-family:Inter,-apple-system,system-ui,sans-serif}
+#pwPn{position:fixed;top:0;left:0;height:100%;width:min(320px,86vw);z-index:100011;background:#12121a;color:#fff;border-right:1px solid rgba(255,255,255,.1);padding:20px 16px 24px;overflow-y:auto;transform:translateX(-102%);transition:transform .3s ease;font-family:Inter,-apple-system,system-ui,sans-serif}
 #pwPn.on{transform:none}
 #pwPn .pw-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:18px}
 #pwPn #pwX{width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
@@ -30,7 +30,7 @@ html[data-mode="clean"] #pwBtn span{background:#1a2340}
 html[data-mode="clean"] #pwTitle h1{color:#0e1330}
 html[data-mode="clean"] #pwTitle p{color:#5b6678}
 html[data-mode="clean"] #pwTitle .pw-ic{background:#fff;box-shadow:0 10px 24px rgba(60,50,160,.16)}
-html[data-mode="clean"] #pwPn{background:#fff;color:#0e1330;border-left-color:#e6eafb;box-shadow:-20px 0 60px rgba(40,30,140,.2)}
+html[data-mode="clean"] #pwPn{background:#fff;color:#0e1330;border-right-color:#e6eafb;box-shadow:20px 0 60px rgba(40,30,140,.2)}
 html[data-mode="clean"] #pwPn .pw-l button{background:#f3f5fb;color:#0e1330}
 html[data-mode="clean"] #pwPn .pw-l button:hover{background:#e9edfa}
 html[data-mode="clean"] #pwPn .pw-l em{background:#fff}
@@ -50,3 +50,6 @@ html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header .logo-t{
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header .nav-spacer{display:none!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header .cart-btn{margin:0!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #gtrAviso,html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .gtr-aviso{display:none!important}
+
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header #pwBtn{order:-1!important;margin:0 4px 0 0!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header .logo img{border-radius:12px!important;background:#000!important;object-fit:cover!important}
