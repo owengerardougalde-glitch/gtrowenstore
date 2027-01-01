@@ -386,3 +386,6 @@ function show(){if(document.getElementById('nyM'))return;var m=document.createEl
  (function f(){if(!document.getElementById('nyCv'))return;c.clearRect(0,0,W,H);ps.forEach(function(p){p.y+=p.v;p.x+=Math.sin(p.y/25)*.8+p.s*.3;if(p.y>H){p.y=-8;p.x=Math.random()*W}c.fillStyle=p.c;c.fillRect(p.x,p.y,p.r,p.r*1.6)});requestAnimationFrame(f)})()}
 function go(){var t=setInterval(function(){var s=document.getElementById('nxView')||document.getElementById('pwTitle');if(s){clearInterval(t);setTimeout(show,500)}},400);setTimeout(function(){clearInterval(t)},15000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* mover selector de moneda al hero de Free Fire */
+(function(){var home=null;function t(){var h=document.getElementById("ffHero"),st=document.querySelector(".sec-tools");if(!st)return;if(!home)home=st.parentElement;var vis=h&&h.offsetParent!==null;if(vis&&st.parentElement!==h)h.appendChild(st);else if(!vis&&st.parentElement!==home&&home)home.appendChild(st)}setInterval(t,500);t()})();

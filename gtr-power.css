@@ -70,3 +70,16 @@ html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #nyM p,html#gtr
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #nyM .ny-t{color:#ffd866!important;-webkit-text-fill-color:#ffd866!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #nyM .ny-go{color:#2a1a8a!important;-webkit-text-fill-color:#2a1a8a!important;background:#fff!important}
 html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #walBar{display:none!important}
+
+/* ===== Limpieza pedida: quitar franjas y mover moneda ===== */
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #secTitle,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #secCount,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .sec-lbl,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .after-cat .trust,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .after-cat .promo,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .after-cat .devbar,
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #nxBan .nb-a{display:none!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .section-title:has(#secTitle):not(:has(.sec-tools)){display:none!important}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #ffHero{position:relative}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp #ffHero>.sec-tools{position:absolute;top:14px;right:14px;z-index:3;display:flex!important;margin:0}
+html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp .section-title{justify-content:flex-end}
