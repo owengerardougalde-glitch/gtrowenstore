@@ -46,7 +46,7 @@ function view(o){var it=o.items||[],tot=it.reduce(function(s,i){return s+i.q},0)
  +'<div class="card"><div class="row"><span>📦 Pedido · '+esc(o.id)+'</span><span class="pill '+cls+'">'+T[0]+'</span></div><h2 class="big">'+T[1]+'</h2><p class="sub">'+T[2]+'</p>'
  +(st==='cancelado'?'':'<div class="pg"><span><b>'+dn+'</b> de '+tot+' unidades entregadas</span><span>'+pc+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div>'
  +'<div class="st"><div class="'+(step>=1?'on':'')+'"><span>'+(step>1?'✓':'1')+'</span>Recibido<br><small>'+fd(o.created_at)+'</small></div><div class="'+(step>=2?'on':'')+'"><span>'+(step>2?'✓':'2')+'</span>En proceso</div><div class="'+(step>=3?'on':'')+'"><span>'+(step>=3?'✓':'3')+'</span>Entregado<br><small>'+(step>=3?fd(o.updated_at):'Pendiente')+'</small></div></div>')
- +'<ul class="its">'+en+'</ul></div>'
+ +'<ul class="its">'+en+'</ul>'+(o.live?'<p class="sub" style="margin-top:12px;font-size:12.5px">🟢 Estado en vivo desde el proveedor de la recarga.</p>':'')+'</div>'
  +'<div class="card"><h3>Cuenta que recibe</h3><div class="acc"><div class="av">👤</div><div><b>'+esc(o.pname||'Jugador')+'</b><small>ID '+esc(o.pid||'—')+'</small></div></div></div>'
  +'<div class="card"><h3>Movimientos</h3><ul class="tl">'+ev.map(function(e){return'<li>'+esc(e.t)+'<small>'+fd(e.ts)+'</small></li>'}).join('')+'</ul></div>'
  +'<div class="card"><h3>Cómo lo recibes</h3><div class="hw"><i>⚡</i><div><b>Directo a la cuenta</b>Se acredita en la cuenta indicada. Si no lo ves, cierra y vuelve a abrir el juego.</div></div><div class="hw"><i>💬</i><div><b>Soporte real</b>¿Dudas? Escríbenos y te ayudamos.</div></div>'
