@@ -339,3 +339,36 @@ function mk(){var top=document.getElementById('nxTop');if(!top||document.getElem
  s.innerHTML='<img class="nv-goat" src="/gtr-goat-full.webp" alt="" loading="eager"><span class="nv-pill"><i></i> Entrega automática · 24/7</span><h1>Recarga <em>diamantes</em> en segundos</h1><p>Free Fire, streaming y más. Paga en tu moneda.</p><div class="nv-cta"><a class="nv-a" href="#nxView">💎 Ver diamantes</a><a href="#platRail">🎮 Más juegos</a></div><div class="nv-st"><div><b>+1,500</b><small>ventas al mes</small></div><div><b>24/7</b><small>soporte real</small></div><div><b>11</b><small>monedas</small></div></div>';
  top.appendChild(s)}
 var n=0,t=setInterval(function(){mk();if(document.getElementById('nvHero')||++n>30)clearInterval(t)},300)})();
+;(function(){/* Layout POWER: menú lateral con juegos y secciones */
+var SUB=['Diamantes · Entrega rápida','Netflix, Disney+, Max y más','Oro y pases','CP · Créditos','Diamantes','UC','Robux · Gift cards','Crystals','Puntos y pases','Pases y gemas'],cur=0,prs=[];
+function $(i){return document.getElementById(i)}
+function nav(k){var b=document.querySelector('#topnav [data-nav="'+k+'"]');if(b)b.click()}
+function openM(){$('pwOv').classList.add('on');$('pwPn').classList.add('on');document.documentElement.style.overflow='hidden'}
+function closeM(){$('pwOv').classList.remove('on');$('pwPn').classList.remove('on');document.documentElement.style.overflow=''}
+function title(i){var b=prs[i];if(!b)return;var im=b.querySelector('img');$('pwTi').innerHTML=(im?'<img src="'+im.getAttribute('src')+'" alt="">':'🎮');$('pwTn').textContent=b.querySelector('b').textContent.replace(/\b\w/g,function(c){return c.toUpperCase()}).replace(/(\w)(\w*)/g,function(m,a,r){return a+r.toLowerCase()}).replace(/^Ff$/,'FF');$('pwTs').textContent=SUB[i]||''}
+function sel(i,after){cur=i;var b=prs[i];if(!b)return;b.click();title(i);[].forEach.call(document.querySelectorAll('#pwPn .pw-g'),function(x,j){x.classList.toggle('on',j===i)});closeM();setTimeout(function(){var t=$('pwTitle');if(t){var y=t.getBoundingClientRect().top+window.pageYOffset-84;window.scrollTo({top:y,behavior:'smooth'})}if(after)setTimeout(after,500)},120)}
+function build(){
+ prs=[].slice.call(document.querySelectorAll('#platRail .pr-i'));if(!prs.length||$('pwPn'))return false;
+ var hd=document.querySelector('header .nav');if(!hd)return false;
+ var br=document.querySelector('header .logo-t');if(br)br.innerHTML='GTR <b>Open Store</b>';
+ var mb=document.createElement('button');mb.id='pwBtn';mb.type='button';mb.setAttribute('aria-label','Menú');mb.innerHTML='<span></span><span></span><span></span>';mb.onclick=openM;hd.appendChild(mb);
+ var t=document.createElement('div');t.id='pwTitle';t.innerHTML='<div class="pw-ic" id="pwTi"></div><div class="pw-tx"><h1 id="pwTn">Free Fire</h1><p id="pwTs"></p></div><button type="button" id="pwSw">Juegos ☰</button>';
+ var v=$('nxView');(v&&v.parentNode?v.parentNode.insertBefore(t,v):document.querySelector('main').prepend(t));$('pwSw').onclick=openM;
+ var ov=document.createElement('div');ov.id='pwOv';ov.onclick=closeM;document.body.appendChild(ov);
+ var p=document.createElement('aside');p.id='pwPn';
+ var h='<div class="pw-h"><b>Elegir juego</b><button type="button" id="pwX" aria-label="Cerrar">✕</button></div><div class="pw-l">';
+ prs.forEach(function(b,i){var im=b.querySelector('img');h+='<button type="button" class="pw-g'+(i===0?' on':'')+'" data-i="'+i+'">'+(im?'<img src="'+im.getAttribute('src')+'" alt="">':'<em>🎮</em>')+'<span>'+b.querySelector('b').textContent+'</span></button>'});
+ h+='</div><div class="pw-s">Más</div><div class="pw-l pw-m">'
+  +'<button type="button" data-a="evo"><em>🚀</em><span>Subir evolutivas</span></button>'
+  +'<button type="button" data-a="bs"><em>⚔️</em><span>Torneo Brawl 3 vs 3</span></button>'
+  +'<button type="button" data-a="acc"><em>🎮</em><span>Vender mi cuenta / Comprar</span></button>'
+  +'<button type="button" data-a="top"><em>🏆</em><span>Top clientes</span></button>'
+  +'<button type="button" data-a="community"><em>👥</em><span>Comunidad</span></button>'
+  +'<button type="button" data-a="support"><em>💬</em><span>Soporte</span></button>'
+  +'<button type="button" data-a="mode"><em>🌓</em><span>Cambiar tema</span></button></div><div class="pw-f">GTR Open Store · Entrega 24/7</div>';
+ p.innerHTML=h;document.body.appendChild(p);$('pwX').onclick=closeM;
+ p.addEventListener('click',function(e){var g=e.target.closest('.pw-g');if(g)return sel(+g.dataset.i);var a=e.target.closest('[data-a]');if(!a)return;var k=a.dataset.a;
+  if(k==='evo')return sel(0,function(){var s=document.querySelectorAll('#nxView .nx-sec');var l=s[s.length-1];if(l)window.scrollTo({top:l.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'})});
+  closeM();if(k==='bs'){var x=$('nxBsBtn');x&&x.click()}else if(k==='acc'){var y=$('nxAccBtn');y&&y.click()}else if(k==='mode'){var m=$('gtrMode');m&&m.click()}else nav(k)});
+ title(0);return true}
+var n=0,ti=setInterval(function(){if(build()||++n>40)clearInterval(ti)},400)})();
