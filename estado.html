@@ -1,0 +1,56 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Estado de tu pedido · GTR Open Store</title><link rel="icon" href="/gtr-logo-ram.png?v=3"><meta name="theme-color" content="#070816">
+<style>
+:root{--ac:#6a5cff;--ac2:#00b7ff;--bg:#070816;--cd:#0e1030;--ln:rgba(255,255,255,.09);--mu:#98a2c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(700px 420px at 50% -5%,rgba(106,92,255,.35),transparent 60%),radial-gradient(500px 400px at 100% 40%,rgba(0,183,255,.14),transparent 60%),var(--bg);color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:14px 14px 50px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 4px}.top img{width:44px;height:44px;border-radius:12px;background:#000}.top b{font-size:17px}.top small{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em}
+.brand{text-align:center;padding:18px 0 6px}.brand img{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 40px rgba(106,92,255,.5)}.brand h1{margin:10px 0 0;font-size:24px;letter-spacing:-.02em}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:26px;padding:20px;margin-top:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:14px}
+.pill{padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;background:rgba(0,183,255,.15);color:#7fd8ff}
+.pill.ok{background:rgba(55,255,155,.15);color:#5dffb0}.pill.no{background:rgba(255,80,100,.15);color:#ff8a9a}
+h2.big{font-size:30px;line-height:1.05;margin:14px 0 8px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+p.sub{margin:0;color:var(--mu);font-size:15px;line-height:1.45}
+.pg{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;font-size:15px;color:var(--mu)}.pg b{font-size:24px;color:#fff}
+.bar{height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s}
+.st{display:flex;align-items:flex-start;margin-top:22px}.st div{flex:1;text-align:center;position:relative;font-size:13px;color:var(--mu)}
+.st div:before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:rgba(255,255,255,.1)}.st div:first-child:before{display:none}.st div.on:before{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.st span{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:#1a1d44;border:2px solid rgba(255,255,255,.12);font-weight:800}
+.st div.on span{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 0 0 6px rgba(106,92,255,.2)}.st div.on{color:#fff;font-weight:700}
+h3{margin:0 0 14px;font-size:19px;letter-spacing:.01em;text-transform:uppercase}
+.acc{display:flex;gap:14px;align-items:center}.acc .av{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:26px}.acc b{font-size:19px}.acc small{display:block;color:var(--mu);margin-top:3px}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 18px 26px;font-size:16px}.tl li:before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:#555b7e}.tl li:first-child:before{background:#ff8a3d;box-shadow:0 0 0 5px rgba(255,138,61,.18)}
+.tl li:after{content:"";position:absolute;left:5px;top:20px;bottom:2px;width:2px;background:rgba(255,255,255,.1)}.tl li:last-child:after{display:none}.tl small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.hw{display:flex;gap:12px;margin-bottom:14px;color:var(--mu);font-size:14px}.hw i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:18px}.hw b{display:block;color:#fff;font-size:15px}
+.its{margin:14px 0 0;padding:0;list-style:none}.its li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}.its li em{font-style:normal;color:var(--mu)}
+.wa{display:block;text-align:center;margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 26px rgba(34,197,94,.3)}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--ln);background:#07081c;color:#fff;font-size:16px;margin:10px 0}button.go{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800;font-size:16px}
+.lst a{display:block;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;text-decoration:none;margin-top:8px;font-size:14px}
+</style></head><body><div class="w">
+<div class="top"><img src="/gtr-logo-ram.png?v=3" alt=""><div><b>GTR Open Store</b><small>SEGUIMIENTO DE PEDIDO</small></div></div>
+<div id="app"></div></div>
+<script>
+var H='https://gtr-worker.anonimoustugfa.workers.dev',WA='50670253356',app=document.getElementById('app'),id=(new URLSearchParams(location.search).get('o')||'').trim(),tm;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fd(ts){try{var d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5),h=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});return(d.toDateString()===n.toDateString()?'Hoy':d.toDateString()===y.toDateString()?'Ayer':d.toLocaleDateString('es',{day:'numeric',month:'short'}))+', '+h}catch(e){return''}}
+function ask(msg){var L=[];try{L=JSON.parse(localStorage.getItem('gtr_trk')||'[]')}catch(e){}
+ app.innerHTML='<div class="brand"><img src="/gtr-logo-ram.png?v=3" alt=""><h1>Sigue tu pedido</h1></div><div class="card"><p class="sub">'+(msg||'Pega el número de tu pedido (empieza con GTR-) para ver cómo va.')+'</p><input id="oi" placeholder="GTR-XXXXXX-XXXXXX" autocomplete="off"><button class="go" id="og">Ver mi pedido</button></div>'+(L.length?'<div class="card lst"><h3>Tus pedidos</h3>'+L.map(function(x){return'<a href="?o='+esc(x)+'">'+esc(x)+'</a>'}).join('')+'</div>':'');
+ document.getElementById('og').onclick=function(){var v=document.getElementById('oi').value.trim();if(v)location.href='?o='+encodeURIComponent(v)}}
+function view(o){var it=o.items||[],tot=it.reduce(function(s,i){return s+i.q},0),dn=it.reduce(function(s,i){return s+Math.min(i.d||0,i.q)},0),pc=tot?Math.round(dn*100/tot):0,st=o.status;
+ if(st==='entregado'){pc=100;dn=tot}
+ var T={recibido:['Recibido','TU PEDIDO FUE RECIBIDO','Estamos verificando tu pago. En unos minutos empezamos la entrega.'],proceso:['En proceso','TU PEDIDO ESTÁ EN PROCESO','Estamos realizando la entrega. Esta página se actualiza sola.'],entregado:['Entregado','¡PEDIDO ENTREGADO!','Tu pedido ya fue entregado. Si no lo ves, cierra y vuelve a abrir el juego.'],cancelado:['Cancelado','PEDIDO CANCELADO','Este pedido fue cancelado. Escríbenos por WhatsApp si necesitas ayuda.']}[st]||['','',''];
+ var step=st==='entregado'?3:st==='proceso'?2:1,cls=st==='entregado'?'ok':st==='cancelado'?'no':'';
+ var ev=(o.ev||[]).slice().reverse();
+ var en=it.map(function(i){return'<li><span>'+esc(i.n)+'</span><em>'+Math.min(i.d||0,i.q)+' / '+i.q+'</em></li>'}).join('');
+ app.innerHTML='<div class="brand"><img src="/gtr-logo-ram.png?v=3" alt=""><h1>GTR Open Store</h1></div>'
+ +'<div class="card"><div class="row"><span>📦 Pedido · '+esc(o.id)+'</span><span class="pill '+cls+'">'+T[0]+'</span></div><h2 class="big">'+T[1]+'</h2><p class="sub">'+T[2]+'</p>'
+ +(st==='cancelado'?'':'<div class="pg"><span><b>'+dn+'</b> de '+tot+' unidades entregadas</span><span>'+pc+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div>'
+ +'<div class="st"><div class="'+(step>=1?'on':'')+'"><span>'+(step>1?'✓':'1')+'</span>Recibido<br><small>'+fd(o.created_at)+'</small></div><div class="'+(step>=2?'on':'')+'"><span>'+(step>2?'✓':'2')+'</span>En proceso</div><div class="'+(step>=3?'on':'')+'"><span>'+(step>=3?'✓':'3')+'</span>Entregado<br><small>'+(step>=3?fd(o.updated_at):'Pendiente')+'</small></div></div>')
+ +'<ul class="its">'+en+'</ul></div>'
+ +'<div class="card"><h3>Cuenta que recibe</h3><div class="acc"><div class="av">👤</div><div><b>'+esc(o.pname||'Jugador')+'</b><small>ID '+esc(o.pid||'—')+'</small></div></div></div>'
+ +'<div class="card"><h3>Movimientos</h3><ul class="tl">'+ev.map(function(e){return'<li>'+esc(e.t)+'<small>'+fd(e.ts)+'</small></li>'}).join('')+'</ul></div>'
+ +'<div class="card"><h3>Cómo lo recibes</h3><div class="hw"><i>⚡</i><div><b>Directo a la cuenta</b>Se acredita en la cuenta indicada. Si no lo ves, cierra y vuelve a abrir el juego.</div></div><div class="hw"><i>💬</i><div><b>Soporte real</b>¿Dudas? Escríbenos y te ayudamos.</div></div>'
+ +'<a class="wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola, consulto mi pedido '+o.id)+'">Hablar por WhatsApp</a></div>'}
+function load(){fetch(H+'/w/trk?id='+encodeURIComponent(id)).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(r){if(r.j&&r.j.ok){view(r.j);clearTimeout(tm);if(r.j.status!=='entregado'&&r.j.status!=='cancelado')tm=setTimeout(load,15000)}else if(r.s===404)ask('No encontramos ese pedido. Revisa el número e inténtalo de nuevo.');else ask('No pudimos cargar el pedido ahora. Intenta de nuevo en un momento.')}).catch(function(){if(!app.innerHTML)ask('Sin conexión. Intenta de nuevo.');clearTimeout(tm);tm=setTimeout(load,20000)})}
+if(id)load();else ask();
+</script></body></html>
