@@ -68,7 +68,7 @@
         out+='<div class="nx-sec"><h3 class="nx-h3"><span>'+(isEv?'🚀 Subir evolutivas':'💎 '+(isFF&&/diamante/i.test(g.t)?'Diamantes de Free Fire':(g.t||'Paquetes')))+'</span></h3><div class="nx-dg">';
         ds.forEach(function(d,j){if(isEv){d.img='/gtr-evo.webp';d.evo=1;d.old='';d.save=''}if(/diamantes/i.test(d.name)&&!d.lim&&isFF)d.dmi=j;items.push(d);out+=dcard(d,items.length-1)});
         out+='</div></div>';
-        if(first&&isFF){out+=promo()}first=false;
+        first=false;
       }else if(g.t){
         out+='<div class="nx-sec"><h3>'+g.t+'</h3><div class="nx-rail">';
         ds.forEach(function(d){items.push(d);out+=tile(d,items.length-1)});
@@ -372,3 +372,14 @@ function build(){
   closeM();if(k==='bs'){var x=$('nxBsBtn');x&&x.click()}else if(k==='acc'){var y=$('nxAccBtn');y&&y.click()}else if(k==='mode'){var m=$('gtrMode');m&&m.click()}else nav(k)});
  title(0);return true}
 var n=0,ti=setInterval(function(){if(build()||++n>40)clearInterval(ti)},400)})();
+
+;(function(){/* FELIZ AÑO NUEVO en cada visita */
+function show(){if(document.getElementById('nyM'))return;var m=document.createElement('div');m.id='nyM';
+ m.innerHTML='<div class="ny-c"><canvas id="nyCv"></canvas><button type="button" class="ny-x" aria-label="Cerrar">✕</button><img src="/gtr-ny-cat.webp" alt=""><div class="ny-t">🎆 FELIZ 🎆</div><h2>AÑO NUEVO</h2><p>2027 · Gracias por ser parte de GTR Open Store 💜</p><button type="button" class="ny-go">¡A recargar! 🚀</button></div>';
+ document.body.appendChild(m);var cl=function(){m.classList.add('out');setTimeout(function(){m.remove()},350)};
+ m.querySelector('.ny-x').onclick=cl;m.querySelector('.ny-go').onclick=cl;m.onclick=function(e){if(e.target===m)cl()};setTimeout(function(){m.classList.add('in')},30);
+ var cv=document.getElementById('nyCv'),c=cv.getContext('2d'),W=cv.width=cv.offsetWidth||320,H=cv.height=cv.offsetHeight||420,cs=['#6a5cff','#00b7ff','#ff4f87','#ffc83d','#37ff9b','#ff8a3d'],ps=[];
+ for(var i=0;i<70;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,r:3+Math.random()*4,v:1+Math.random()*2.2,s:Math.random()*2-1,c:cs[i%cs.length]});
+ (function f(){if(!document.getElementById('nyCv'))return;c.clearRect(0,0,W,H);ps.forEach(function(p){p.y+=p.v;p.x+=Math.sin(p.y/25)*.8+p.s*.3;if(p.y>H){p.y=-8;p.x=Math.random()*W}c.fillStyle=p.c;c.fillRect(p.x,p.y,p.r,p.r*1.6)});requestAnimationFrame(f)})()}
+function go(){var t=setInterval(function(){var s=document.getElementById('nxView')||document.getElementById('pwTitle');if(s){clearInterval(t);setTimeout(show,500)}},400);setTimeout(function(){clearInterval(t)},15000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
