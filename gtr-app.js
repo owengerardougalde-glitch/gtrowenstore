@@ -374,9 +374,12 @@ function build(){
 var n=0,ti=setInterval(function(){if(build()||++n>40)clearInterval(ti)},400)})();
 
 ;(function(){/* FELIZ AÑO NUEVO en cada visita */
+var NY={CRC:['MAE','🇨🇷'],MXN:['WEY','🇲🇽'],COP:['PARCE','🇨🇴'],ARS:['CHE','🇦🇷'],PEN:['CAUSA','🇵🇪'],DOP:['MI HERMANO','🇩🇴'],BOB:['HERMANO','🇧🇴'],GTQ:['VOS','🇬🇹'],NIO:['BRÓDER','🇳🇮'],VES:['PANA','🇻🇪'],USD:['AMIGO','🌎']};
+function txt(){var c=(typeof cur!=='undefined'&&cur)||'USD',n=NY[c]||NY.USD,e=document.getElementById('nyP');if(e)e.textContent='¡FELIZ AÑO NUEVO '+n[0]+'! TE DESEAMOS LO MEJOR ESTE AÑO '+n[1]}
+var g0=window.gtrGreet;window.gtrGreet=function(){var r=g0&&g0.apply(this,arguments);setTimeout(txt,50);return r};
 function show(){if(document.getElementById('nyM'))return;var m=document.createElement('div');m.id='nyM';
- m.innerHTML='<div class="ny-c"><canvas id="nyCv"></canvas><button type="button" class="ny-x" aria-label="Cerrar">✕</button><img src="/gtr-ny-cat.webp" alt=""><div class="ny-t">🎆 FELIZ 🎆</div><h2>AÑO NUEVO</h2><p>2027 · Gracias por ser parte de GTR Open Store 💜</p><button type="button" class="ny-go">¡A recargar! 🚀</button></div>';
- document.body.appendChild(m);var cl=function(){m.classList.add('out');setTimeout(function(){m.remove()},350)};
+ m.innerHTML='<div class="ny-c"><canvas id="nyCv"></canvas><button type="button" class="ny-x" aria-label="Cerrar">✕</button><img src="/gtr-ny-cat.png" alt=""><div class="ny-t">🎆 FELIZ 🎆</div><h2>AÑO NUEVO</h2><p id="nyP"></p><button type="button" class="ny-go">¡A recargar! 🚀</button></div>';
+ document.body.appendChild(m);txt();var cl=function(){m.classList.add('out');setTimeout(function(){m.remove()},350)};
  m.querySelector('.ny-x').onclick=cl;m.querySelector('.ny-go').onclick=cl;m.onclick=function(e){if(e.target===m)cl()};setTimeout(function(){m.classList.add('in')},30);
  var cv=document.getElementById('nyCv'),c=cv.getContext('2d'),W=cv.width=cv.offsetWidth||320,H=cv.height=cv.offsetHeight||420,cs=['#6a5cff','#00b7ff','#ff4f87','#ffc83d','#37ff9b','#ff8a3d'],ps=[];
  for(var i=0;i<70;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,r:3+Math.random()*4,v:1+Math.random()*2.2,s:Math.random()*2-1,c:cs[i%cs.length]});

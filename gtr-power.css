@@ -59,7 +59,7 @@ html#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp#gtrp header .logo im
 #nyM .ny-c{position:relative;width:min(360px,100%);border-radius:32px;padding:24px 20px 22px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#171048,#2a1a8a 55%,#0f2a7a);border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(30px) scale(.92);transition:transform .45s cubic-bezier(.2,1.3,.4,1);color:#fff}
 #nyM.in .ny-c{transform:none}
 #nyM canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#nyM .ny-c img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4);background:#fff;position:relative}
+#nyM .ny-c img{height:190px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));position:relative;animation:nvFloat 4s ease-in-out infinite}
 #nyM .ny-t{margin-top:14px;font-weight:800;letter-spacing:.14em;font-size:15px;color:#ffd866;position:relative}
 #nyM h2{margin:2px 0 6px;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.02em;position:relative;background:linear-gradient(90deg,#7ef3ff,#c6a6ff 50%,#ff9ed0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 #nyM p{margin:0 0 16px;font-size:14px;opacity:.92;position:relative;color:#fff}
